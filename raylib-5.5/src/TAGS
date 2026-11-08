@@ -1,0 +1,2992 @@
+
+raudio.c,8796
+#define NOGDICAPMASKS 93,3995
+#define NOVIRTUALKEYCODES 94,4058
+#define NOWINMESSAGES 95,4092
+#define NOWINSTYLES 96,4144
+#define NOSYSMETRICS 97,4211
+#define NOMENUS 98,4245
+#define NOICONS 99,4279
+#define NOKEYSTATES 100,4314
+#define NOSYSCOMMANDS 101,4348
+#define NORASTEROPS 102,4382
+#define NOSHOWWINDOW 103,4442
+#define OEMRESOURCE 104,4476
+#define NOATOM 105,4525
+#define NOCLIPBOARD 106,4576
+#define NOCOLOR 107,4624
+#define NOCTLMGR 108,4667
+#define NODRAWTEXT 109,4724
+#define NOGDI 110,4773
+#define NOKERNEL 111,4831
+#define NOUSER 112,4892
+#define NOMB 114,5011
+#define NOMEMMGR 115,5062
+#define NOMETAFILE 116,5139
+#define NOMINMAX 117,5189
+#define NOMSG 118,5247
+#define NOOPENFILE 119,5312
+#define NOSCROLL 120,5384
+#define NOSERVICE 121,5441
+#define NOSOUND 122,5526
+#define NOTEXTMETRIC 123,5577
+#define NOWH 124,5649
+#define NOWINOFFSETS 125,5702
+#define NOCOMM 126,5765
+#define NOKANJI 127,5815
+#define NOHELP 128,5865
+#define NOPROFILER 129,5917
+#define NODEFERWINDOWPOS 130,5966
+#define NOMCX 131,6019
+typedef struct tagMSG *LPMSG;LPMSG134,6124
+typedef struct tagBITMAPINFOHEADER 139,6265
+  DWORD biSize;140,6302
+  LONG  biWidth;141,6318
+  LONG  biHeight;142,6335
+  WORD  biPlanes;143,6353
+  WORD  biBitCount;144,6371
+  DWORD biCompression;145,6391
+  DWORD biSizeImage;146,6414
+  LONG  biXPelsPerMeter;147,6435
+  LONG  biYPelsPerMeter;148,6460
+  DWORD biClrUsed;149,6485
+  DWORD biClrImportant;150,6504
+} BITMAPINFOHEADER, *PBITMAPINFOHEADER;PBITMAPINFOHEADER151,6528
+#define MA_MALLOC 163,6948
+#define MA_FREE 164,6976
+#define MA_NO_JACK166,7001
+#define MA_NO_WAV167,7020
+#define MA_NO_FLAC168,7038
+#define MA_NO_MP3169,7057
+#define MA_NO_RESOURCE_MANAGER170,7075
+#define MA_NO_NODE_GRAPH171,7106
+#define MA_NO_ENGINE172,7131
+#define MA_NO_GENERATION173,7152
+#define MA_COINIT_VALUE 176,7282
+#define MINIAUDIO_IMPLEMENTATION178,7405
+#undef PlaySound 181,7550
+        #define TRACELOG(189,8014
+        #define RL_MALLOC(194,8146
+        #define RL_CALLOC(197,8230
+        #define RL_REALLOC(200,8317
+        #define RL_FREE(203,8404
+    #define DRWAV_MALLOC 208,8509
+    #define DRWAV_REALLOC 209,8544
+    #define DRWAV_FREE 210,8581
+    #define DR_WAV_IMPLEMENTATION212,8613
+    #define DRMP3_MALLOC 222,8938
+    #define DRMP3_REALLOC 223,8973
+    #define DRMP3_FREE 224,9010
+    #define DR_MP3_IMPLEMENTATION226,9042
+    #define QOA_MALLOC 231,9185
+    #define QOA_FREE 232,9218
+    #define QOA_IMPLEMENTATION241,9475
+    #define DRFLAC_MALLOC 251,9816
+    #define DRFLAC_REALLOC 252,9852
+    #define DRFLAC_FREE 253,9890
+    #define DR_FLAC_IMPLEMENTATION255,9923
+    #define DR_FLAC_NO_WIN32_IO256,9958
+    #define JARXM_MALLOC 261,10099
+    #define JARXM_FREE 262,10134
+    #define JAR_XM_IMPLEMENTATION269,10313
+    #define JARMOD_MALLOC 278,10565
+    #define JARMOD_FREE 279,10601
+    #define JAR_MOD_IMPLEMENTATION281,10634
+    #define AUDIO_DEVICE_FORMAT 289,10962
+    #define AUDIO_DEVICE_CHANNELS 292,11089
+    #define AUDIO_DEVICE_SAMPLE_RATE 295,11215
+    #define MAX_AUDIO_BUFFER_POOL_CHANNELS 299,11343
+    LOG_ALL 309,11733
+    LOG_TRACE,310,11777
+    LOG_DEBUG,311,11850
+    LOG_INFO,312,11961
+    LOG_WARNING,313,12034
+    LOG_ERROR,314,12107
+    LOG_FATAL,315,12180
+    LOG_NONE 316,12264
+} TraceLogLevel;317,12307
+    MUSIC_AUDIO_NONE 324,12477
+    MUSIC_AUDIO_WAV,325,12532
+    MUSIC_AUDIO_OGG,326,12581
+    MUSIC_AUDIO_FLAC,327,12630
+    MUSIC_AUDIO_MP3,328,12680
+    MUSIC_AUDIO_QOA,329,12729
+    MUSIC_MODULE_XM,330,12778
+    MUSIC_MODULE_MOD 331,12833
+} MusicContextType;332,12889
+    AUDIO_BUFFER_USAGE_STATIC 337,13057
+    AUDIO_BUFFER_USAGE_STREAM338,13092
+} AudioBufferUsage;339,13122
+struct rAudioBuffer 342,13166
+    ma_data_converter converter;343,13188
+    AudioCallback callback;345,13249
+    rAudioProcessor *processor;processor346,13346
+    float volume;348,13402
+    float pitch;349,13461
+    float pan;350,13519
+    bool playing;352,13591
+    bool paused;353,13664
+    bool looping;354,13736
+    int usage;355,13830
+    bool isSubBufferProcessed[isSubBufferProcessed357,13912
+    unsigned int sizeInFrames;358,13995
+    unsigned int frameCursorPos;359,14062
+    unsigned int framesProcessed;360,14123
+    unsigned char *data;data362,14228
+    rAudioBuffer *next;next364,14311
+    rAudioBuffer *prev;prev365,14380
+struct rAudioProcessor 370,14534
+    AudioCallback process;371,14559
+    rAudioProcessor *next;next372,14626
+    rAudioProcessor *prev;prev373,14698
+#define AudioBuffer 376,14778
+typedef struct AudioData 379,14890
+        ma_context context;381,14930
+        ma_device device;382,14992
+        ma_mutex lock;383,15048
+        bool isReady;384,15108
+        size_t pcmBufferSize;385,15178
+        void *pcmBuffer;pcmBuffer386,15243
+    } System;387,15339
+        AudioBuffer *first;first389,15366
+        AudioBuffer *last;last390,15446
+        int defaultSize;391,15525
+    } Buffer;392,15608
+    rAudioProcessor *mixedProcessor;mixedProcessor393,15622
+} AudioData;394,15659
+static AudioData AUDIO 399,15874
+void InitAudioDevice(459,19544
+void CloseAudioDevice(525,22708
+bool IsAudioDeviceReady(544,23300
+void SetMasterVolume(550,23400
+float GetMasterVolume(556,23535
+AudioBuffer *LoadAudioBuffer(LoadAudioBuffer568,23959
+void UnloadAudioBuffer(621,25790
+bool IsAudioBufferPlaying(633,26100
+void PlayAudioBuffer(645,26494
+void StopAudioBuffer(658,26823
+void PauseAudioBuffer(666,27017
+void ResumeAudioBuffer(677,27246
+void SetAudioBufferVolume(688,27485
+void SetAudioBufferPitch(699,27741
+void SetAudioBufferPan(717,28435
+void TrackAudioBuffer(731,28767
+void UntrackAudioBuffer(748,29179
+Wave LoadWave(769,29880
+Wave LoadWaveFromMemory(787,30383
+bool IsWaveValid(896,34593
+Sound LoadSound(911,35128
+Sound LoadSoundFromWave(924,35415
+Sound LoadSoundAlias(967,37709
+bool IsSoundValid(997,38732
+void UnloadWave(1011,39227
+void UnloadSound(1018,39362
+void UnloadSoundAlias(1024,39506
+void UpdateSound(1036,39905
+bool ExportWave(1047,40266
+bool ExportWaveAsCode(1105,42375
+    #define TEXT_BYTES_PER_LINE 1110,42487
+void PlaySound(1172,46700
+void PauseSound(1178,46792
+void ResumeSound(1184,46894
+void StopSound(1190,47001
+bool IsSoundPlaying(1196,47107
+void SetSoundVolume(1206,47283
+void SetSoundPitch(1212,47415
+void SetSoundPan(1218,47541
+void WaveFormat(1224,47675
+Wave WaveCopy(1257,48915
+void WaveCrop(1279,49521
+float *LoadWaveSamples(LoadWaveSamples1299,50338
+void UnloadWaveSamples(1316,50984
+Music LoadMusicStream(1326,51318
+Music LoadMusicStreamFromMemory(1518,58496
+bool IsMusicValid(1730,66613
+void UnloadMusicStream(1740,67084
+void PlayMusicStream(1772,68318
+void PauseMusicStream(1778,68415
+void ResumeMusicStream(1784,68515
+void StopMusicStream(1790,68630
+void SeekMusicStream(1822,69747
+void UpdateMusicStream(1862,71321
+bool IsMusicStreamPlaying(2023,78859
+void SetMusicVolume(2029,78974
+void SetMusicPitch(2035,79097
+void SetMusicPan(2041,79223
+float GetMusicTimeLength(2047,79356
+float GetMusicTimePlayed(2057,79571
+AudioStream LoadAudioStream(2091,81107
+bool IsAudioStreamValid(2123,82601
+void UnloadAudioStream(2132,82998
+void UpdateAudioStream(2142,83363
+bool IsAudioStreamProcessed(2150,83640
+void PlayAudioStream(2162,83979
+void PauseAudioStream(2168,84082
+void ResumeAudioStream(2174,84197
+bool IsAudioStreamPlaying(2180,84319
+void StopAudioStream(2186,84439
+void SetAudioStreamVolume(2192,84571
+void SetAudioStreamPitch(2198,84735
+void SetAudioStreamPan(2204,84873
+void SetAudioStreamBufferSizeDefault(2210,85013
+void SetAudioStreamCallback(2216,85147
+void AttachAudioStreamProcessor(2229,85718
+void DetachAudioStreamProcessor(2253,86306
+void AttachAudioMixedProcessor(2282,87195
+void DetachAudioMixedProcessor(2306,87756
+static void OnLog(2338,88608
+static ma_uint32 ReadAudioBufferFramesInInternalFormat(2344,88855
+static ma_uint32 ReadAudioBufferFramesInMixingFormat(2439,93068
+static void OnSendAudioDataToDevice(2487,95842
+static void MixAudioFrames(2585,99989
+static bool IsAudioBufferPlayingInLockedState(2627,101475
+static void StopAudioBufferInLockedState(2637,101737
+static void UpdateAudioStreamInLockedState(2654,102245
+static bool IsFileExtension(2706,104632
+static const char *GetFileExtension(GetFileExtension2720,104968
+static const char *strprbrk(strprbrk2730,105220
+static const char *GetFileName(GetFileName2738,105464
+static const char *GetFileNameWithoutExt(GetFileNameWithoutExt2749,105744
+    #define MAX_FILENAMEWITHOUTEXT_LENGTH 2751,105809
+static unsigned char *LoadFileData(LoadFileData2774,106445
+static bool SaveFileData(2814,107870
+static bool SaveFileText(2846,108843
+#undef AudioBuffer2877,109597
+
+rcore.c,12617
+    #undef _XOPEN_SOURCE89,4310
+    #define _XOPEN_SOURCE 90,4335
+    #undef _POSIX_C_SOURCE94,4518
+    #define _POSIX_C_SOURCE 95,4545
+#define RLGL_IMPLEMENTATION113,5453
+#define RAYMATH_IMPLEMENTATION116,5573
+    #define RGESTURES_IMPLEMENTATION120,5735
+    #define RCAMERA_IMPLEMENTATION125,5887
+    #define MSF_GIF_MALLOC(130,6032
+    #define MSF_GIF_REALLOC(131,6103
+    #define MSF_GIF_FREE(132,6207
+    #define MSF_GIF_IMPL134,6288
+    #define SINFL_IMPLEMENTATION139,6425
+    #define SINFL_NO_SIMD140,6458
+    #define SDEFL_IMPLEMENTATION143,6556
+    #define RPRAND_IMPLEMENTATION148,6704
+    #define _GNU_SOURCE153,6827
+        #define MAX_PATH 159,7059
+__declspec(161,7100
+#define _CRT_INTERNAL_NONSTDC_NAMES 177,7939
+    #define S_ISREG(181,8150
+    #define DIRENT_MALLOC 185,8274
+    #define DIRENT_FREE 186,8310
+    #define GETCWD 196,8767
+    #define CHDIR 197,8857
+    #define MKDIR(198,8882
+    #define GETCWD 201,9012
+    #define CHDIR 202,9038
+    #define MKDIR(203,9062
+    #define MAX_FILEPATH_CAPACITY 210,9332
+        #define MAX_FILEPATH_LENGTH 214,9476
+        #define MAX_FILEPATH_LENGTH 216,9628
+    #define MAX_KEYBOARD_KEYS 221,9776
+    #define MAX_MOUSE_BUTTONS 224,9906
+    #define MAX_GAMEPADS 227,10031
+    #define MAX_GAMEPAD_AXIS 230,10155
+    #define MAX_GAMEPAD_BUTTONS 233,10292
+    #define MAX_GAMEPAD_VIBRATION_TIME 236,10439
+    #define MAX_TOUCH_POINTS 239,10560
+    #define MAX_KEY_PRESSED_QUEUE 242,10693
+    #define MAX_CHAR_PRESSED_QUEUE 245,10832
+    #define MAX_DECOMPRESSION_SIZE 249,10979
+    #define MAX_AUTOMATION_EVENTS 253,11119
+    #define DIRECTORY_FILTER_TAG 257,11257
+#define FLAG_SET(261,11552
+#define FLAG_CLEAR(262,11588
+#define FLAG_TOGGLE(263,11627
+#define FLAG_CHECK(264,11666
+typedef struct { int x;269,11909
+typedef struct { int x; int y;269,11909
+typedef struct { int x; int y; } Point;269,11909
+typedef struct { unsigned int width;270,11949
+typedef struct { unsigned int width; unsigned int height;270,11949
+typedef struct { unsigned int width; unsigned int height; } Size;270,11949
+typedef struct CoreData 273,12050
+        const char *title;title275,12089
+        unsigned int flags;276,12168
+        bool ready;277,12267
+        bool fullscreen;278,12364
+        bool shouldClose;279,12447
+        bool resizedLastFrame;280,12526
+        bool eventWaiting;281,12617
+        bool usingFbo;282,12700
+        Point position;284,12819
+        Point previousPosition;285,12914
+        Size display;286,13027
+        Size screen;287,13134
+        Size previousScreen;288,13224
+        Size currentFbo;289,13345
+        Size render;290,13448
+        Point renderOffset;291,13572
+        Size screenMin;292,13666
+        Size screenMax;293,13768
+        Matrix screenScale;294,13870
+        char **dropFilepaths;dropFilepaths296,13965
+        unsigned int dropFileCount;297,14066
+    } Window;299,14142
+        const char *basePath;basePath301,14169
+    } Storage;303,14244
+            int exitKey;306,14289
+            char currentKeyState[currentKeyState307,14353
+            char previousKeyState[previousKeyState308,14450
+            char keyRepeatInFrame[keyRepeatInFrame311,14674
+            int keyPressedQueue[keyPressedQueue313,14778
+            int keyPressedQueueCount;314,14858
+            int charPressedQueue[charPressedQueue316,14929
+            int charPressedQueueCount;317,15025
+        } Keyboard;319,15102
+            Vector2 offset;321,15139
+            Vector2 scale;322,15199
+            Vector2 currentPosition;323,15260
+            Vector2 previousPosition;324,15332
+            int cursor;326,15404
+            bool cursorHidden;327,15479
+            bool cursorOnScreen;328,15552
+            char currentButtonState[currentButtonState330,15639
+            char previousButtonState[previousButtonState331,15739
+            Vector2 currentWheelMove;332,15840
+            Vector2 previousWheelMove;333,15927
+        } Mouse;335,16016
+            int pointCount;337,16050
+            int pointId[pointId338,16139
+            Vector2 position[position339,16216
+            char currentTouchState[currentTouchState340,16300
+            char previousTouchState[previousTouchState341,16389
+        } Touch;343,16480
+            int lastButtonPressed;345,16514
+            int axisCount[axisCount346,16598
+            bool ready[ready347,16687
+            char name[name348,16767
+            char currentButtonState[currentButtonState349,16834
+            char previousButtonState[previousButtonState350,16943
+            float axisState[axisState351,17053
+        } Gamepad;353,17152
+    } Input;354,17171
+        double current;356,17197
+        double previous;357,17265
+        double update;358,17334
+        double draw;359,17411
+        double frame;360,17486
+        double target;361,17560
+        unsigned long long int base;362,17652
+        unsigned int frameCounter;363,17767
+    } Time;365,17829
+} CoreData;366,17841
+RLAPI const char *raylib_version raylib_version371,18055
+CoreData CORE 373,18170
+bool isGpuReady 378,18448
+static int screenshotCounter 381,18510
+static unsigned int gifFrameCounter 385,18620
+static bool gifRecording 386,18686
+static MsfGifState gifState 387,18753
+typedef enum AutomationEventType 392,18893
+    EVENT_NONE 393,18928
+    INPUT_KEY_UP,395,18968
+    INPUT_KEY_DOWN,396,19021
+    INPUT_KEY_PRESSED,397,19074
+    INPUT_KEY_RELEASED,398,19127
+    INPUT_MOUSE_BUTTON_UP,399,19180
+    INPUT_MOUSE_BUTTON_DOWN,400,19236
+    INPUT_MOUSE_POSITION,401,19292
+    INPUT_MOUSE_WHEEL_MOTION,402,19356
+    INPUT_GAMEPAD_CONNECT,403,19432
+    INPUT_GAMEPAD_DISCONNECT,404,19489
+    INPUT_GAMEPAD_BUTTON_UP,405,19546
+    INPUT_GAMEPAD_BUTTON_DOWN,406,19602
+    INPUT_GAMEPAD_AXIS_MOTION,407,19658
+    INPUT_TOUCH_UP,408,19729
+    INPUT_TOUCH_DOWN,409,19781
+    INPUT_TOUCH_POSITION,410,19833
+    INPUT_GESTURE,411,19897
+    WINDOW_CLOSE,413,19975
+    WINDOW_MAXIMIZE,414,20024
+    WINDOW_MINIMIZE,415,20073
+    WINDOW_RESIZE,416,20122
+    ACTION_TAKE_SCREENSHOT,418,20216
+    ACTION_SETTARGETFPS 419,20265
+} AutomationEventType;420,20318
+    EVENT_INPUT_KEYBOARD 425,20426
+    EVENT_INPUT_MOUSE 426,20459
+    EVENT_INPUT_GAMEPAD 427,20492
+    EVENT_INPUT_TOUCH 428,20525
+    EVENT_INPUT_GESTURE 429,20558
+    EVENT_WINDOW 430,20591
+    EVENT_CUSTOM 431,20625
+} EventType;432,20658
+static const char *autoEventTypeName[autoEventTypeName435,20720
+static AutomationEventList *currentEventList currentEventList472,21708
+static bool automationEventRecording 473,21838
+    #define PLATFORM_DESKTOP_GLFW512,24092
+void InitWindow(604,27633
+void CloseWindow(722,32536
+bool IsWindowReady(749,33274
+bool IsWindowFullscreen(755,33377
+bool IsWindowHidden(761,33486
+bool IsWindowMinimized(767,33614
+bool IsWindowMaximized(773,33748
+bool IsWindowFocused(779,33877
+bool IsWindowResized(785,34017
+bool IsWindowState(791,34138
+int GetScreenWidth(797,34254
+int GetScreenHeight(803,34350
+int GetRenderWidth(809,34488
+int GetRenderHeight(822,34801
+void EnableEventWaiting(835,35123
+void DisableEventWaiting(841,35267
+bool IsCursorHidden(847,35375
+bool IsCursorOnScreen(853,35492
+void ClearBackground(863,35837
+void BeginDrawing(870,36084
+void EndDrawing(887,36897
+        #define GIF_RECORD_FRAMERATE 896,37128
+            #define GIF_RECORD_BITRATE 909,37768
+void BeginMode2D(1003,41079
+void EndMode2D(1014,41416
+void BeginMode3D(1024,41770
+void EndMode3D(1063,43374
+void BeginTextureMode(1079,44022
+void EndTextureMode(1110,45254
+void BeginShaderMode(1131,46110
+void EndShaderMode(1137,46246
+void BeginBlendMode(1144,46478
+void EndBlendMode(1150,46595
+void BeginScissorMode(1157,46800
+void EndScissorMode(1183,47643
+void BeginVrStereoMode(1194,48036
+void EndVrStereoMode(1204,48351
+VrStereoConfig LoadVrStereoConfig(1210,48472
+void UnloadVrStereoConfig(1284,52138
+Shader LoadShader(1295,52615
+Shader LoadShaderFromMemory(1314,53112
+bool IsShaderValid(1369,56632
+void UnloadShader(1401,58292
+int GetShaderLocation(1413,58549
+int GetShaderLocationAttrib(1419,58706
+void SetShaderValue(1425,58861
+void SetShaderValueV(1431,59048
+void SetShaderValueMatrix(1442,59428
+void SetShaderValueTexture(1453,59682
+Ray GetScreenToWorldRay(1468,60188
+Ray GetScreenToWorldRayEx(1476,60455
+Matrix GetCameraMatrix(1532,62665
+Matrix GetCameraMatrix2D(1540,62833
+Vector2 GetWorldToScreen(1568,64234
+Vector2 GetWorldToScreenEx(1576,64509
+Vector2 GetWorldToScreen2D(1620,66279
+Vector2 GetScreenToWorld2D(1629,66610
+void SetTargetFPS(1645,67235
+int GetFPS(1655,67527
+    #define FPS_CAPTURE_FRAMES_COUNT 1660,67607
+    #define FPS_AVERAGE_TIME_SECONDS 1661,67670
+    #define FPS_STEP 1662,67738
+float GetFrameTime(1697,68634
+void WaitTime(1715,69462
+void SetRandomSeed(1764,71101
+int GetRandomValue(1774,71290
+int *LoadRandomSequence(LoadRandomSequence1803,72192
+void UnloadRandomSequence(1842,73022
+void TakeScreenshot(1853,73301
+void SetConfigFlags(1880,74702
+bool FileExists(1892,75152
+bool IsFileExtension(1912,75632
+    #define MAX_FILE_EXTENSION_LENGTH 1914,75694
+bool DirectoryExists(1945,76576
+int GetFileLength(1961,76857
+const char *GetFileExtension(GetFileExtension1989,77654
+static const char *strprbrk(strprbrk1999,77899
+const char *GetFileName(GetFileName2009,78145
+const char *GetFileNameWithoutExt(GetFileNameWithoutExt2021,78426
+    #define MAX_FILENAME_LENGTH 2023,78484
+const char *GetDirectoryPath(GetDirectoryPath2048,79131
+const char *GetPrevDirectoryPath(GetPrevDirectoryPath2096,80936
+const char *GetWorkingDirectory(GetWorkingDirectory2120,81584
+const char *GetApplicationDirectory(GetApplicationDirectory2130,81813
+FilePathList LoadDirectoryFiles(2232,84059
+FilePathList LoadDirectoryFilesEx(2270,85525
+void UnloadDirectoryFiles(2287,86201
+int MakeDirectory(2295,86434
+bool ChangeDirectory(2329,87413
+bool IsPathFile(2339,87649
+bool IsFileNameValid(2348,87832
+bool IsFileDropped(2406,89865
+FilePathList LoadDroppedFiles(2416,90021
+void UnloadDroppedFiles(2427,90232
+long GetFileModTime(2443,90621
+unsigned char *CompressData(CompressData2463,91127
+    #define COMPRESSION_QUALITY_DEFLATE 2465,91217
+unsigned char *DecompressData(DecompressData2485,91950
+char *EncodeDataBase64(EncodeDataBase642510,92967
+unsigned char *DecodeDataBase64(DecodeDataBase642546,94476
+unsigned int ComputeCRC32(2604,96630
+unsigned int *ComputeMD5(ComputeMD52650,100287
+    #define ROTATE_LEFT(2652,100349
+unsigned int *ComputeSHA1(ComputeSHA12768,104287
+    #define ROTATE_LEFT(2769,104350
+AutomationEventList LoadAutomationEventList(2867,107475
+void UnloadAutomationEventList(2947,110169
+bool ExportAutomationEventList(2955,110349
+void SetAutomationEventList(3006,112687
+void SetAutomationEventBaseFrame(3014,112885
+void StartAutomationEventRecording(3020,113041
+void StopAutomationEventRecording(3028,113206
+void PlayAutomationEvent(3036,113371
+bool IsKeyPressed(3118,118144
+bool IsKeyPressedRepeat(3132,118455
+bool IsKeyDown(3145,118725
+bool IsKeyReleased(3158,118969
+bool IsKeyUp(3171,119301
+int GetKeyPressed(3184,119524
+int GetCharPressed(3206,120209
+void SetExitKey(3229,120952
+bool IsGamepadAvailable(3242,121412
+const char *GetGamepadName(GetGamepadName3252,121618
+bool IsGamepadButtonPressed(3258,121759
+bool IsGamepadButtonDown(3269,122171
+bool IsGamepadButtonReleased(3280,122514
+bool IsGamepadButtonUp(3291,122934
+int GetGamepadButtonPressed(3302,123253
+int GetGamepadAxisCount(3308,123367
+float GetGamepadAxisMovement(3314,123501
+bool IsMouseButtonPressed(3336,124443
+bool IsMouseButtonDown(3349,124884
+bool IsMouseButtonReleased(3362,125213
+bool IsMouseButtonUp(3375,125663
+int GetMouseX(3388,125956
+int GetMouseY(3395,126139
+Vector2 GetMousePosition(3402,126323
+Vector2 GetMouseDelta(3413,126662
+void SetMouseOffset(3425,126995
+void SetMouseScale(3432,127199
+float GetMouseWheelMove(3438,127339
+Vector2 GetMouseWheelMoveV(3449,127676
+int GetTouchX(3463,128104
+int GetTouchY(3470,128270
+Vector2 GetTouchPosition(3478,128526
+int GetTouchPointId(3489,128873
+int GetTouchPointCount(3499,129045
+void InitTimer(3513,129498
+void SetupViewport(3537,130710
+void SetupFramebuffer(3565,132163
+static void ScanDirectoryFiles(3644,136311
+static void ScanDirectoryFilesRecursively(3698,138011
+static void RecordAutomationEvent(3768,140479
+const char *TextFormat(TextFormat4035,157994
+    #define MAX_TEXTFORMAT_BUFFERS 4038,158073
+    #define MAX_TEXT_BUFFER_LENGTH 4041,158216
+
+rglfw.c,347
+    #undef _POSIX_C_SOURCE44,2112
+    #define _POSIX_C_SOURCE 45,2139
+    #undef _GNU_SOURCE48,2328
+    #define _GNU_SOURCE 49,2351
+    #define _GLFW_WIN3253,2487
+    #define _GLFW_X1161,2777
+    #define _GLFW_COCOA64,2829
+    #define _GLFW_USE_MENUBAR 65,2853
+    #define _GLFW_USE_RETINA 66,2961
+    #define _WIN32_WINNT_WINXP 69,3089
+
+rmodels.c,11194
+    #define TINYOBJ_MALLOC 62,2791
+    #define TINYOBJ_CALLOC 63,2828
+    #define TINYOBJ_REALLOC 64,2865
+    #define TINYOBJ_FREE 65,2904
+    #define TINYOBJ_LOADER_C_IMPLEMENTATION67,2938
+    #define CGLTF_MALLOC 72,3107
+    #define CGLTF_FREE 73,3142
+    #define CGLTF_IMPLEMENTATION75,3174
+    #define VOX_MALLOC 80,3319
+    #define VOX_CALLOC 81,3352
+    #define VOX_REALLOC 82,3385
+    #define VOX_FREE 83,3420
+    #define VOX_LOADER_IMPLEMENTATION85,3450
+    #define M3D_MALLOC 90,3613
+    #define M3D_REALLOC 91,3646
+    #define M3D_FREE 92,3681
+    #define M3D_IMPLEMENTATION94,3711
+    #define PAR_MALLOC(99,3858
+    #define PAR_CALLOC(100,3916
+    #define PAR_REALLOC(101,3977
+    #define PAR_FREE 102,4049
+    #define PAR_SHAPES_IMPLEMENTATION110,4266
+    #define CHDIR 120,4591
+    #define CHDIR 123,4703
+    #define MAX_MATERIAL_MAPS 130,4953
+    #define MAX_MESH_VERTEX_BUFFERS 133,5070
+void DrawLine3D(176,7151
+void DrawPoint3D(186,7468
+void DrawCircle3D(199,7841
+void DrawTriangle3D(218,8554
+void DrawTriangleStrip3D(229,8881
+void DrawCube(256,9786
+void DrawCubeV(335,13691
+void DrawCubeWires(341,13830
+void DrawCubeWiresV(413,16921
+void DrawSphere(419,17066
+void DrawSphereEx(425,17225
+void DrawSphereWires(515,22253
+void DrawCylinder(557,24785
+void DrawCylinderEx(616,27807
+void DrawCylinderWires(675,31124
+void DrawCylinderWiresEx(707,32630
+void DrawCapsule(752,34701
+void DrawCapsuleWires(895,42404
+void DrawPlane(1030,48950
+void DrawRay(1050,49545
+void DrawGrid(1064,50005
+Model LoadModel(1090,50734
+Model LoadModelFromMesh(1138,52528
+bool IsModelValid(1159,53123
+void UnloadModel(1193,55603
+BoundingBox GetModelBoundingBox(1217,56396
+void UploadMesh(1252,57793
+void UpdateMeshBuffer(1409,65922
+void DrawMesh(1415,66130
+    #define GL_VERTEX_ARRAY 1418,66230
+    #define GL_NORMAL_ARRAY 1419,66273
+    #define GL_COLOR_ARRAY 1420,66316
+    #define GL_TEXTURE_COORD_ARRAY 1421,66359
+void DrawMeshInstanced(1670,78180
+void UnloadMesh(1915,89710
+bool ExportMesh(1939,90333
+bool ExportMeshAsCode(2019,94639
+    #define TEXT_BYTES_PER_LINE 2024,94751
+static void ProcessMaterialsOBJ(2117,101349
+Material *LoadMaterials(LoadMaterials2152,103693
+Material LoadMaterialDefault(2181,104575
+bool IsMaterialValid(2202,105491
+void UnloadMaterial(2215,105839
+void SetMaterialTexture(2234,106542
+void SetModelMeshMaterial(2240,106701
+ModelAnimation *LoadModelAnimations(LoadModelAnimations2248,107072
+void UpdateModelAnimationBones(2268,107890
+void UpdateModelAnimation(2315,110167
+void UnloadModelAnimations(2373,113008
+void UnloadModelAnimation(2380,113210
+bool IsModelAnimationValid(2390,113498
+Mesh GenMeshPoly(2408,113912
+Mesh GenMeshPlane(2477,116141
+#define CUSTOM_MESH_GEN_PLANE2481,116232
+Mesh GenMeshCube(2610,120589
+#define CUSTOM_MESH_GEN_CUBE2614,120673
+Mesh GenMeshSphere(2775,125765
+Mesh GenMeshHemiSphere(2818,127475
+Mesh GenMeshCylinder(2862,129143
+Mesh GenMeshCone(2926,132232
+Mesh GenMeshTorus(2981,134627
+Mesh GenMeshKnot(3027,136426
+Mesh GenMeshHeightmap(3072,138091
+    #define GRAY_VALUE(3074,138146
+Mesh GenMeshCubicmap(3204,143500
+    #define COLOR_EQUAL(3206,143557
+    typedef struct RectangleF 3236,144801
+        float x;3237,144833
+        float y;3238,144850
+        float width;3239,144867
+        float height;3240,144888
+    } RectangleF;3241,144910
+BoundingBox GetMeshBoundingBox(3553,160566
+void GenMeshTangents(3582,161638
+void DrawModel(3693,165872
+void DrawModelEx(3702,166153
+void DrawModelWires(3732,167702
+void DrawModelWiresEx(3742,167948
+void DrawModelPoints(3752,168226
+void DrawModelPointsEx(3764,168491
+void DrawBillboard(3776,168831
+void DrawBillboardRec(3784,169212
+void DrawBillboardPro(3793,169566
+void DrawBoundingBox(3869,172419
+bool CheckCollisionSpheres(3883,172830
+bool CheckCollisionBoxes(3907,173837
+bool CheckCollisionBoxSphere(3922,174276
+RayCollision GetRayCollisionSphere(3943,174958
+RayCollision GetRayCollisionBox(3980,176251
+RayCollision GetRayCollisionMesh(4040,178787
+RayCollision GetRayCollisionTriangle(4088,180303
+    #define EPSILON 4090,180387
+RayCollision GetRayCollisionQuad(4147,182140
+static void BuildPoseFromParentJoints(4164,182815
+static Model LoadOBJ(4191,184056
+static Model LoadIQM(4431,192595
+    #define IQM_MAGIC 4433,192640
+    #define IQM_VERSION 4434,192709
+    #define BONE_NAME_LENGTH 4436,192786
+    #define MESH_NAME_LENGTH 4437,192861
+    #define MATERIAL_NAME_LENGTH 4438,192932
+    typedef struct IQMHeader 4446,193253
+        char magic[magic4447,193284
+        unsigned int version;4448,193308
+        unsigned int dataSize;4449,193338
+        unsigned int flags;4450,193369
+        unsigned int num_text,4451,193397
+        unsigned int num_text, ofs_text;4451,193397
+        unsigned int num_meshes,4452,193438
+        unsigned int num_meshes, ofs_meshes;4452,193438
+        unsigned int num_vertexarrays,4453,193483
+        unsigned int num_vertexarrays, num_vertexes,4453,193483
+        unsigned int num_vertexarrays, num_vertexes, ofs_vertexarrays;4453,193483
+        unsigned int num_triangles,4454,193554
+        unsigned int num_triangles, ofs_triangles,4454,193554
+        unsigned int num_triangles, ofs_triangles, ofs_adjacency;4454,193554
+        unsigned int num_joints,4455,193620
+        unsigned int num_joints, ofs_joints;4455,193620
+        unsigned int num_poses,4456,193665
+        unsigned int num_poses, ofs_poses;4456,193665
+        unsigned int num_anims,4457,193708
+        unsigned int num_anims, ofs_anims;4457,193708
+        unsigned int num_frames,4458,193751
+        unsigned int num_frames, num_framechannels,4458,193751
+        unsigned int num_frames, num_framechannels, ofs_frames,4458,193751
+        unsigned int num_frames, num_framechannels, ofs_frames, ofs_bounds;4458,193751
+        unsigned int num_comment,4459,193827
+        unsigned int num_comment, ofs_comment;4459,193827
+        unsigned int num_extensions,4460,193874
+        unsigned int num_extensions, ofs_extensions;4460,193874
+    } IQMHeader;4461,193927
+    typedef struct IQMMesh 4463,193945
+        unsigned int name;4464,193974
+        unsigned int material;4465,194001
+        unsigned int first_vertex,4466,194032
+        unsigned int first_vertex, num_vertexes;4466,194032
+        unsigned int first_triangle,4467,194081
+        unsigned int first_triangle, num_triangles;4467,194081
+    } IQMMesh;4468,194133
+    typedef struct IQMTriangle 4470,194149
+        unsigned int vertex[vertex4471,194182
+    } IQMTriangle;4472,194214
+    typedef struct IQMJoint 4474,194234
+        unsigned int name;4475,194264
+        int parent;4476,194291
+        float translate[translate4477,194311
+        float translate[3], rotate[rotate4477,194311
+        float translate[3], rotate[4], scale[scale4477,194311
+    } IQMJoint;4478,194360
+    typedef struct IQMVertexArray 4480,194377
+        unsigned int type;4481,194413
+        unsigned int flags;4482,194440
+        unsigned int format;4483,194468
+        unsigned int size;4484,194497
+        unsigned int offset;4485,194524
+    } IQMVertexArray;4486,194553
+        IQM_POSITION 4517,195324
+        IQM_TEXCOORD 4518,195354
+        IQM_NORMAL 4519,195384
+        IQM_TANGENT 4520,195414
+        IQM_BLENDINDEXES 4521,195486
+        IQM_BLENDWEIGHTS 4522,195516
+        IQM_COLOR 4523,195546
+        IQM_CUSTOM 4524,195576
+static ModelAnimation *LoadModelAnimationsIQM(LoadModelAnimationsIQM4818,208658
+    #define IQM_MAGIC 4820,208744
+    #define IQM_VERSION 4821,208817
+    typedef struct IQMHeader 4827,209029
+        char magic[magic4828,209060
+        unsigned int version;4829,209084
+        unsigned int dataSize;4830,209114
+        unsigned int flags;4831,209145
+        unsigned int num_text,4832,209173
+        unsigned int num_text, ofs_text;4832,209173
+        unsigned int num_meshes,4833,209214
+        unsigned int num_meshes, ofs_meshes;4833,209214
+        unsigned int num_vertexarrays,4834,209259
+        unsigned int num_vertexarrays, num_vertexes,4834,209259
+        unsigned int num_vertexarrays, num_vertexes, ofs_vertexarrays;4834,209259
+        unsigned int num_triangles,4835,209330
+        unsigned int num_triangles, ofs_triangles,4835,209330
+        unsigned int num_triangles, ofs_triangles, ofs_adjacency;4835,209330
+        unsigned int num_joints,4836,209396
+        unsigned int num_joints, ofs_joints;4836,209396
+        unsigned int num_poses,4837,209441
+        unsigned int num_poses, ofs_poses;4837,209441
+        unsigned int num_anims,4838,209484
+        unsigned int num_anims, ofs_anims;4838,209484
+        unsigned int num_frames,4839,209527
+        unsigned int num_frames, num_framechannels,4839,209527
+        unsigned int num_frames, num_framechannels, ofs_frames,4839,209527
+        unsigned int num_frames, num_framechannels, ofs_frames, ofs_bounds;4839,209527
+        unsigned int num_comment,4840,209603
+        unsigned int num_comment, ofs_comment;4840,209603
+        unsigned int num_extensions,4841,209650
+        unsigned int num_extensions, ofs_extensions;4841,209650
+    } IQMHeader;4842,209703
+    typedef struct IQMJoint 4844,209721
+        unsigned int name;4845,209751
+        int parent;4846,209778
+        float translate[translate4847,209798
+        float translate[3], rotate[rotate4847,209798
+        float translate[3], rotate[4], scale[scale4847,209798
+    } IQMJoint;4848,209847
+    typedef struct IQMPose 4850,209864
+        int parent;4851,209893
+        unsigned int mask;4852,209913
+        float channeloffset[channeloffset4853,209940
+        float channelscale[channelscale4854,209973
+    } IQMPose;4855,210005
+    typedef struct IQMAnim 4857,210021
+        unsigned int name;4858,210050
+        unsigned int first_frame,4859,210077
+        unsigned int first_frame, num_frames;4859,210077
+        float framerate;4860,210123
+        unsigned int flags;4861,210148
+    } IQMAnim;4862,210176
+static cgltf_result LoadFileGLTFCallback(5049,218346
+static void ReleaseFileGLTFCallback(5063,218792
+static Image LoadImageFromCgltfImage(5069,219043
+static BoneInfo *LoadBoneInfoGLTF(LoadBoneInfoGLTF5142,222492
+static Model LoadGLTF(5175,223373
+    #define LOAD_ATTRIBUTE(5209,225087
+    #define LOAD_ATTRIBUTE_CAST(5211,225214
+static bool GetPoseAtTimeGLTF(5912,266695
+#define GLTF_ANIMDELAY 6046,271669
+static ModelAnimation *LoadModelAnimationsGLTF(LoadModelAnimationsGLTF6048,271760
+                struct Channels 6087,273134
+                    cgltf_animation_channel *translate;translate6088,273168
+                    cgltf_animation_channel *rotate;rotate6089,273224
+                    cgltf_animation_channel *scale;scale6090,273277
+                    cgltf_interpolation_type interpolationType;6091,273329
+static Model LoadVOX(6225,279839
+unsigned char *m3d_loaderhook(m3d_loaderhook6335,283090
+void m3d_freehook(6336,283204
+static Model LoadM3D(6339,283300
+#define M3D_ANIMDELAY 6683,301365
+static ModelAnimation *LoadModelAnimationsM3D(LoadModelAnimationsM3D6686,301482
+
+rshapes.c,2588
+    #define SMOOTH_CIRCLE_ERROR_RATE 68,3252
+    #define SPLINE_SEGMENT_DIVISIONS 71,3363
+static Texture2D texShapes 82,3871
+static Rectangle texShapesRec 83,3997
+void SetShapesTexture(97,4832
+Texture2D GetShapesTexture(115,5399
+Rectangle GetShapesTextureRectangle(121,5523
+void DrawPixel(127,5611
+void DrawPixelV(133,5759
+void DrawLine(177,7134
+void DrawLineV(187,7454
+void DrawLineStrip(197,7738
+void DrawLineBezier(213,8215
+void DrawLineEx(251,9486
+void DrawCircle(273,10203
+void DrawCircleV(280,10475
+void DrawCircleSector(286,10625
+void DrawCircleSectorLines(377,14260
+void DrawCircleGradient(433,16148
+void DrawCircleLines(449,16830
+void DrawCircleLinesV(455,17031
+void DrawEllipse(470,17554
+void DrawEllipseLines(484,18117
+void DrawRing(497,18586
+void DrawRingLines(588,22155
+void DrawRectangle(663,24866
+void DrawRectangleV(670,25178
+void DrawRectangleRec(676,25396
+void DrawRectanglePro(682,25569
+void DrawRectangleGradientV(763,28282
+void DrawRectangleGradientH(769,28555
+void DrawRectangleGradientEx(775,28817
+void DrawRectangleLines(808,30324
+void DrawRectangleLinesEx(853,32216
+void DrawRectangleRounded(884,33295
+void DrawRectangleRoundedLines(1111,44444
+void DrawRectangleRoundedLinesEx(1117,44656
+void DrawTriangle(1355,56643
+void DrawTriangleLines(1390,57797
+void DrawTriangleFan(1408,58349
+void DrawTriangleStrip(1439,59549
+void DrawPoly(1466,60411
+void DrawPolyLines(1515,62314
+void DrawPolyLinesEx(1534,62954
+void DrawSplineLinear(1593,65668
+void DrawSplineBasis(1710,69007
+void DrawSplineCatmullRom(1787,71589
+void DrawSplineBezierQuadratic(1854,73926
+void DrawSplineBezierCubic(1866,74456
+void DrawSplineSegmentLinear(1878,74939
+void DrawSplineSegmentBasis(1902,75694
+void DrawSplineSegmentCatmullRom(1959,77414
+void DrawSplineSegmentBezierQuadratic(2005,78921
+void DrawSplineSegmentBezierCubic(2051,80337
+Vector2 GetSplinePointLinear(2097,81725
+Vector2 GetSplinePointBasis(2108,82008
+Vector2 GetSplinePointCatmullRom(2132,82700
+Vector2 GetSplinePointBezierQuad(2148,83202
+Vector2 GetSplinePointBezierCubic(2163,83622
+bool CheckCollisionPointRec(2183,84379
+bool CheckCollisionPointCircle(2193,84668
+bool CheckCollisionPointTriangle(2205,85053
+bool CheckCollisionPointPoly(2224,85781
+bool CheckCollisionRecs(2244,86337
+bool CheckCollisionCircles(2255,86663
+bool CheckCollisionCircleRec(2272,87252
+bool CheckCollisionLines(2297,88101
+bool CheckCollisionPointLine(2326,89682
+RLAPI bool CheckCollisionCircleLine(2346,90409
+Rectangle GetCollisionRec(2370,91188
+static float EaseCubicInOut(2400,92142
+
+rtext.c,3217
+    #define STB_RECT_PACK_IMPLEMENTATION80,3743
+    #define STBTT_STATIC96,4239
+    #define STB_TRUETYPE_IMPLEMENTATION97,4264
+    #define MAX_TEXT_BUFFER_LENGTH 109,4708
+    #define MAX_TEXT_UNICODE_CHARS 113,5015
+    #define MAX_TEXTSPLIT_COUNT 116,5167
+static Font defaultFont 131,5877
+static int textLineSpacing 148,6677
+extern void LoadFontDefault(160,7159
+    #define BIT_CHECK(162,7195
+extern void UnloadFontDefault(309,18445
+Font GetFontDefault(319,18805
+Font LoadFont(330,18989
+    #define FONT_TTF_DEFAULT_SIZE 334,19103
+    #define FONT_TTF_DEFAULT_NUMCHARS 337,19251
+    #define FONT_TTF_DEFAULT_FIRST_CHAR 340,19412
+    #define FONT_TTF_DEFAULT_CHARS_PADDING 343,19585
+Font LoadFontEx(382,21139
+Font LoadFontFromImage(402,21667
+    #define MAX_GLYPHS_FROM_IMAGE 405,21761
+    #define COLOR_EQUAL(408,21865
+Font LoadFontFromMemory(527,25944
+bool IsFontValid(586,27817
+GlyphInfo *LoadFontData(LoadFontData598,28380
+    #define FONT_SDF_CHAR_PADDING 603,28664
+    #define FONT_SDF_ON_EDGE_VALUE 606,28790
+    #define FONT_SDF_PIXEL_DIST_SCALE 609,28920
+    #define FONT_BITMAP_ALPHA_THRESHOLD 612,29059
+Image GenImageFontAtlas(738,35001
+void UnloadFontData(937,42629
+void UnloadFont(948,42864
+bool ExportFontAsCode(962,43277
+    #define TEXT_BYTES_PER_LINE 967,43389
+    #define MAX_FONT_DATA_SIZE 970,43436
+#define SUPPORT_COMPRESSED_FONT_ATLAS1009,46962
+void DrawFPS(1117,54494
+void DrawText(1131,55019
+void DrawTextEx(1148,55624
+void DrawTextPro(1188,57291
+void DrawTextCodepoint(1202,57742
+void DrawTextCodepoints(1226,59197
+void SetTextLineSpacing(1257,60471
+int MeasureText(1263,60585
+Vector2 MeasureTextEx(1281,61120
+int GetGlyphIndex(1339,63037
+#define SUPPORT_UNORDERED_CHARSET1343,63103
+GlyphInfo GetGlyphInfo(1369,63807
+Rectangle GetGlyphAtlasRec(1380,64104
+unsigned int TextLength(1393,64519
+const char *TextFormat(TextFormat1409,64879
+    #define MAX_TEXTFORMAT_BUFFERS 1412,64958
+int TextToInteger(1443,66156
+float TextToFloat(1462,66620
+int TextCopy(1491,67300
+bool TextIsEqual(1516,67705
+const char *TextSubtext(TextSubtext1529,67953
+char *TextReplace(TextReplace1560,68680
+char *TextInsert(TextInsert1609,70675
+const char *TextJoin(TextJoin1627,71293
+const char **TextSplit(TextSplit1661,72275
+void TextAppend(1703,73763
+int TextFindIndex(1711,73974
+const char *TextToUpper(TextToUpper1725,74339
+const char *TextToLower(TextToLower1744,74872
+const char *TextToPascal(TextToPascal1763,75415
+const char *TextToSnake(TextToSnake1791,76272
+const char *TextToCamel(TextToCamel1819,77062
+char *LoadUTF8(LoadUTF81848,77916
+void UnloadUTF8(1872,78587
+int *LoadCodepoints(LoadCodepoints1878,78727
+void UnloadCodepoints(1903,79434
+int GetCodepointCount(1910,79688
+const char *CodepointToUTF8(CodepointToUTF81930,80085
+int GetCodepoint(1974,81559
+int GetCodepointNext(2078,85289
+int GetCodepointPrevious(2117,86663
+static int GetLine(2142,87475
+static Font LoadBMFont(2155,87863
+    #define MAX_BUFFER_SIZE 2157,87910
+    #define MAX_FONT_IMAGE_PAGES 2158,87948
+static unsigned char HexToInt(2325,94127
+static GlyphInfo *LoadFontDataBDF(LoadFontDataBDF2335,94440
+    #define MAX_BUFFER_SIZE 2337,94576
+
+rtextures.c,5683
+    #define STBI_NO_BMP83,3851
+    #define STBI_NO_PNG86,3919
+    #define STBI_NO_TGA89,3987
+    #define STBI_NO_JPEG 92,4055
+    #define STBI_NO_PSD95,4162
+    #define STBI_NO_GIF98,4230
+    #define STBI_NO_PIC101,4298
+    #define STBI_NO_HDR104,4366
+    #define STBI_NO_PNM107,4434
+    #define RL_GPUTEX_SUPPORT_DDS111,4502
+    #define RL_GPUTEX_SUPPORT_PKM114,4579
+    #define RL_GPUTEX_SUPPORT_KTX117,4656
+    #define RL_GPUTEX_SUPPORT_PVR120,4733
+    #define RL_GPUTEX_SUPPORT_ASTC123,4811
+    #define STBI_NO_SIMD128,4923
+    #define STBI_MALLOC 146,5481
+    #define STBI_FREE 147,5515
+    #define STBI_REALLOC 148,5545
+    #define STBI_NO_THREAD_LOCALS150,5582
+    #define STB_IMAGE_IMPLEMENTATION152,5617
+    #define RL_GPUTEX_IMPLEMENTATION172,6297
+    #define QOI_MALLOC 182,6673
+    #define QOI_FREE 183,6706
+    #define QOI_IMPLEMENTATION190,6887
+    #define STBIW_MALLOC 200,7105
+    #define STBIW_FREE 201,7140
+    #define STBIW_REALLOC 202,7171
+    #define STB_IMAGE_WRITE_IMPLEMENTATION204,7209
+    #define STB_PERLIN_IMPLEMENTATION209,7374
+#define STBIR_MALLOC(213,7503
+#define STBIR_FREE(214,7561
+#define STB_IMAGE_RESIZE_IMPLEMENTATION221,7748
+    #define PIXELFORMAT_UNCOMPRESSED_R5G5B5A1_ALPHA_THRESHOLD 232,8222
+    #define GAUSSIAN_BLUR_ITERATIONS 236,8372
+Image LoadImage(266,9936
+    #define STBI_REQUIRED280,10367
+Image LoadImageRaw(299,10773
+Image LoadImageAnim(335,11960
+Image LoadImageAnimFromMemory(377,13113
+Image LoadImageFromMemory(415,14255
+Image LoadImageFromTexture(557,19648
+Image LoadImageFromScreen(588,20784
+bool IsImageValid(603,21182
+void UnloadImage(617,21659
+bool ExportImage(624,21799
+unsigned char *ExportImageToMemory(ExportImageToMemory711,25136
+bool ExportImageAsCode(740,26142
+    #define TEXT_BYTES_PER_LINE 747,26292
+Image GenImageColor(800,29865
+Image GenImageGradientLinear(822,30568
+Image GenImageGradientRadial(872,32751
+Image GenImageGradientSquare(909,34113
+Image GenImageChecked(958,36015
+Image GenImageWhiteNoise(984,36698
+Image GenImagePerlinNoise(1006,37225
+Image GenImageCellular(1056,39083
+Image GenImageText(1121,41069
+Image ImageCopy(1144,41801
+Image ImageFromImage(1181,42628
+void ImageCrop(1203,43385
+void ImageFormat(1254,45783
+Image ImageText(1462,55918
+Image ImageTextEx(1479,56636
+Image ImageFromChannel(1543,59629
+void ImageResizeNN(1711,66179
+void ImageResize(1753,67511
+void ImageResizeCanvas(1807,70220
+void ImageToPOT(1875,73020
+void ImageAlphaCrop(1891,73797
+void ImageAlphaClear(1904,74261
+void ImageAlphaMask(2009,79290
+void ImageAlphaPremultiply(2058,81136
+void ImageBlurGaussian(2093,82101
+void ImageKernelConvolution(2238,87787
+void ImageMipmaps(2370,92139
+void ImageDither(2443,94834
+        #define MIN(2488,96828
+void ImageFlipVertical(2553,100499
+void ImageFlipHorizontal(2577,101491
+void ImageRotate(2622,103419
+void ImageRotateCW(2681,106015
+void ImageRotateCCW(2713,107403
+void ImageColorTint(2745,108779
+void ImageColorInvert(2775,109703
+void ImageColorGrayscale(2799,110321
+void ImageColorContrast(2806,110503
+void ImageColorBrightness(2861,111911
+void ImageColorReplace(2901,112957
+Color *LoadImageColors(LoadImageColors2934,113947
+Color *LoadImagePalette(LoadImagePalette3084,121122
+    #define COLOR_EQUAL(3086,121198
+void UnloadImageColors(3139,122875
+void UnloadImagePalette(3145,122995
+Rectangle GetImageAlphaBorder(3152,123156
+Color GetImageColor(3192,124224
+void ImageClearBackground(3322,130566
+void ImageDrawPixel(3342,131227
+void ImageDrawPixelV(3482,138041
+void ImageDrawLine(3488,138205
+void ImageDrawLineV(3541,139776
+void ImageDrawLineEx(3554,140217
+void ImageDrawCircle(3599,141853
+void ImageDrawCircleV(3623,142611
+void ImageDrawCircleLines(3629,142801
+void ImageDrawCircleLinesV(3657,143772
+void ImageDrawRectangle(3663,143967
+void ImageDrawRectangleV(3669,144224
+void ImageDrawRectangleRec(3675,144441
+void ImageDrawRectangleLines(3720,146117
+void ImageDrawTriangle(3729,146658
+void ImageDrawTriangleEx(3796,149446
+void ImageDrawTriangleLines(3884,153354
+void ImageDrawTriangleFan(3892,153759
+void ImageDrawTriangleStrip(3904,154093
+void ImageDraw(3918,154578
+void ImageDrawText(4069,161389
+void ImageDrawTextEx(4083,162025
+Texture2D LoadTexture(4099,162729
+Texture2D LoadTextureFromImage(4116,163077
+TextureCubemap LoadTextureCubemap(4135,163632
+RenderTexture2D LoadRenderTexture(4239,168308
+bool IsTextureValid(4278,169839
+void UnloadTexture(4294,170423
+bool IsRenderTextureValid(4305,170692
+void UnloadRenderTexture(4317,171111
+void UpdateTexture(4335,171603
+void UpdateTextureRec(4342,171853
+void GenTextureMipmaps(4351,172295
+void SetTextureFilter(4359,172607
+void SetTextureWrap(4425,175997
+void DrawTexture(4458,177417
+void DrawTextureV(4464,177626
+void DrawTextureEx(4470,177794
+void DrawTextureRec(4480,178244
+void DrawTexturePro(4490,178662
+void DrawTextureNPatch(4615,184088
+bool ColorIsEqual(4812,197906
+Color Fade(4822,198170
+int ColorToInt(4835,198420
+Vector4 ColorNormalize(4848,198730
+Color ColorFromNormalized(4861,199007
+Vector3 ColorToHSV(4875,199384
+Color ColorFromHSV(4930,201002
+Color ColorTint(4962,201829
+Color ColorBrightness(4980,202362
+Color ColorContrast(5014,203131
+Color ColorAlpha(5056,204038
+Color ColorAlphaBlend(5069,204307
+#define COLORALPHABLEND_INTEGERS5080,204790
+Color ColorLerp(5124,206528
+Color GetColor(5140,207063
+Color GetPixelColor(5153,207396
+void SetPixelColor(5248,212244
+int GetPixelDataSize(5330,215754
+static float HalfToFloat(5383,218269
+static unsigned short FloatToHalf(5399,218911
+static Vector4 *LoadImageDataNormalized(LoadImageDataNormalized5413,219645
+
+utils.c,1425
+    #define MAX_TRACELOG_MSG_LENGTH 56,2570
+static int logTypeLevel 62,2870
+static TraceLogCallback traceLog 64,2949
+static LoadFileDataCallback loadFileData 65,3039
+static SaveFileDataCallback saveFileData 66,3133
+static LoadFileTextCallback loadFileText 67,3227
+static SaveFileTextCallback saveFileText 68,3321
+void SetTraceLogCallback(73,3625
+void SetLoadFileDataCallback(74,3739
+void SetSaveFileDataCallback(75,3860
+void SetLoadFileTextCallback(76,3980
+void SetSaveFileTextCallback(77,4101
+static AAssetManager *assetManager assetManager80,4252
+static const char *internalDataPath internalDataPath81,4338
+void SetTraceLogLevel(102,5368
+void TraceLog(105,5505
+void *MemAlloc(MemAlloc162,7432
+void *MemRealloc(MemRealloc169,7554
+void MemFree(176,7685
+unsigned char *LoadFileData(LoadFileData182,7769
+void UnloadFileData(248,10479
+bool SaveFileData(254,10577
+bool ExportDataAsCode(291,12030
+    #define TEXT_BYTES_PER_LINE 296,12172
+char *LoadFileText(LoadFileText345,15376
+void UnloadFileText(402,17333
+bool SaveFileText(408,17455
+void InitAssetManager(443,18497
+FILE *android_fopen(android_fopen451,18722
+        #undef fopen459,19170
+        #define fopen(461,19268
+            #undef fopen475,19710
+            #define fopen(478,19889
+static int android_read(488,20240
+static int android_write(493,20367
+static fpos_t android_seek(500,20540
+static int android_close(505,20671
+
+config.h,4854
+#define CONFIG_H29,1296
+#define SUPPORT_MODULE_RSHAPES 35,1581
+#define SUPPORT_MODULE_RTEXTURES 36,1623
+#define SUPPORT_MODULE_RTEXT 37,1665
+#define SUPPORT_MODULE_RMODELS 38,1791
+#define SUPPORT_MODULE_RAUDIO 39,1833
+#define SUPPORT_CAMERA_SYSTEM 45,2207
+#define SUPPORT_GESTURES_SYSTEM 47,2348
+#define SUPPORT_RPRAND_GENERATOR 49,2482
+#define SUPPORT_MOUSE_GESTURES 51,2608
+#define SUPPORT_SSH_KEYBOARD_RPI 53,2730
+#define SUPPORT_WINMM_HIGHRES_TIMER 56,2984
+#define SUPPORT_PARTIALBUSY_WAIT_LOOP 60,3299
+#define SUPPORT_SCREEN_CAPTURE 62,3433
+#define SUPPORT_GIF_RECORDING 64,3570
+#define SUPPORT_COMPRESSION_API 66,3669
+#define SUPPORT_AUTOMATION_EVENTS 68,3802
+#define MAX_FILEPATH_CAPACITY 77,4276
+#define MAX_FILEPATH_LENGTH 78,4355
+#define MAX_KEYBOARD_KEYS 80,4467
+#define MAX_MOUSE_BUTTONS 81,4560
+#define MAX_GAMEPADS 82,4653
+#define MAX_GAMEPAD_AXIS 83,4741
+#define MAX_GAMEPAD_BUTTONS 84,4839
+#define MAX_GAMEPAD_VIBRATION_TIME 85,4940
+#define MAX_TOUCH_POINTS 86,5025
+#define MAX_KEY_PRESSED_QUEUE 87,5117
+#define MAX_CHAR_PRESSED_QUEUE 88,5214
+#define MAX_DECOMPRESSION_SIZE 90,5319
+#define MAX_AUTOMATION_EVENTS 92,5414
+#define RL_SUPPORT_MESH_GPU_SKINNING 104,5957
+#define RL_DEFAULT_BATCH_BUFFERS 107,6186
+#define RL_DEFAULT_BATCH_DRAWCALLS 108,6293
+#define RL_DEFAULT_BATCH_MAX_TEXTURE_UNITS 109,6419
+#define RL_MAX_MATRIX_STACK_SIZE 111,6575
+#define RL_MAX_SHADER_LOCATIONS 113,6671
+#define RL_CULL_DISTANCE_NEAR 115,6774
+#define RL_CULL_DISTANCE_FAR 116,6876
+#define RL_DEFAULT_SHADER_ATTRIB_LOCATION_POSITION 119,7023
+#define RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD 120,7079
+#define RL_DEFAULT_SHADER_ATTRIB_LOCATION_NORMAL 121,7135
+#define RL_DEFAULT_SHADER_ATTRIB_LOCATION_COLOR 122,7191
+#define RL_DEFAULT_SHADER_ATTRIB_LOCATION_TANGENT 123,7247
+#define RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD2 124,7303
+#define RL_DEFAULT_SHADER_ATTRIB_LOCATION_INDICES 125,7359
+    #define RL_DEFAULT_SHADER_ATTRIB_LOCATION_BONEIDS 127,7457
+    #define RL_DEFAULT_SHADER_ATTRIB_LOCATION_BONEWEIGHTS 128,7517
+#define RL_DEFAULT_SHADER_ATTRIB_NAME_POSITION 133,7747
+#define RL_DEFAULT_SHADER_ATTRIB_NAME_TEXCOORD 134,7901
+#define RL_DEFAULT_SHADER_ATTRIB_NAME_NORMAL 135,8055
+#define RL_DEFAULT_SHADER_ATTRIB_NAME_COLOR 136,8207
+#define RL_DEFAULT_SHADER_ATTRIB_NAME_TANGENT 137,8358
+#define RL_DEFAULT_SHADER_ATTRIB_NAME_TEXCOORD2 138,8511
+#define RL_DEFAULT_SHADER_UNIFORM_NAME_MVP 140,8667
+#define RL_DEFAULT_SHADER_UNIFORM_NAME_VIEW 141,8770
+#define RL_DEFAULT_SHADER_UNIFORM_NAME_PROJECTION 142,8856
+#define RL_DEFAULT_SHADER_UNIFORM_NAME_MODEL 143,8948
+#define RL_DEFAULT_SHADER_UNIFORM_NAME_NORMAL 144,9035
+#define RL_DEFAULT_SHADER_UNIFORM_NAME_COLOR 145,9157
+#define RL_DEFAULT_SHADER_SAMPLER2D_NAME_TEXTURE0 146,9292
+#define RL_DEFAULT_SHADER_SAMPLER2D_NAME_TEXTURE1 147,9399
+#define RL_DEFAULT_SHADER_SAMPLER2D_NAME_TEXTURE2 148,9506
+#define SUPPORT_QUADS_DRAW_MODE 156,9939
+#define SPLINE_SEGMENT_DIVISIONS 160,10102
+#define SUPPORT_FILEFORMAT_PNG 167,10471
+#define SUPPORT_FILEFORMAT_GIF 171,10629
+#define SUPPORT_FILEFORMAT_QOI 172,10667
+#define SUPPORT_FILEFORMAT_DDS 174,10745
+#define SUPPORT_IMAGE_EXPORT 183,11097
+#define SUPPORT_IMAGE_GENERATION 185,11233
+#define SUPPORT_IMAGE_MANIPULATION 188,11470
+#define SUPPORT_DEFAULT_FONT 196,11909
+#define SUPPORT_FILEFORMAT_TTF 198,12016
+#define SUPPORT_FILEFORMAT_FNT 199,12058
+#define SUPPORT_TEXT_MANIPULATION 204,12264
+#define SUPPORT_FONT_ATLAS_WHITE_REC 209,12563
+#define MAX_TEXT_BUFFER_LENGTH 213,12724
+#define MAX_TEXTSPLIT_COUNT 215,12969
+#define SUPPORT_FILEFORMAT_OBJ 222,13354
+#define SUPPORT_FILEFORMAT_MTL 223,13396
+#define SUPPORT_FILEFORMAT_IQM 224,13438
+#define SUPPORT_FILEFORMAT_GLTF 225,13480
+#define SUPPORT_FILEFORMAT_VOX 226,13522
+#define SUPPORT_FILEFORMAT_M3D 227,13564
+#define SUPPORT_MESH_GENERATION 230,13766
+#define MAX_MATERIAL_MAPS 234,13929
+#define MAX_MESH_VERTEX_BUFFERS 237,14057
+#define MAX_MESH_VERTEX_BUFFERS 239,14152
+#define SUPPORT_FILEFORMAT_WAV 246,14520
+#define SUPPORT_FILEFORMAT_OGG 247,14562
+#define SUPPORT_FILEFORMAT_MP3 248,14604
+#define SUPPORT_FILEFORMAT_QOA 249,14646
+#define SUPPORT_FILEFORMAT_XM 251,14732
+#define SUPPORT_FILEFORMAT_MOD 252,14774
+#define AUDIO_DEVICE_FORMAT 256,14936
+#define AUDIO_DEVICE_CHANNELS 257,15033
+#define AUDIO_DEVICE_SAMPLE_RATE 258,15115
+#define MAX_AUDIO_BUFFER_POOL_CHANNELS 260,15203
+#define SUPPORT_STANDARD_FILEIO 266,15553
+#define SUPPORT_TRACELOG 269,15677
+#define MAX_TRACELOG_MSG_LENGTH 274,15882
+#define SUPPORT_CLIPBOARD_IMAGE 279,16098
+        #define STBI_REQUIRED283,16199
+        #define SUPPORT_FILEFORMAT_BMP 287,16310
+        #define SUPPORT_FILEFORMAT_PNG 291,16463
+        #define SUPPORT_FILEFORMAT_JPG 295,16551
+        #define SUPPORT_MODULE_RTEXTURES 299,16641
+
+raylib.h,20910
+#define RAYLIB_H86,5396
+#define RAYLIB_VERSION_MAJOR 90,5496
+#define RAYLIB_VERSION_MINOR 91,5527
+#define RAYLIB_VERSION_PATCH 92,5558
+#define RAYLIB_VERSION 93,5589
+        #define __declspec(100,5938
+        #define RLAPI 103,6036
+        #define RLAPI 105,6186
+        #define RLAPI 109,6350
+    #define RLAPI 114,6501
+    #define PI 121,6802
+    #define DEG2RAD 124,6864
+    #define RAD2DEG 127,6919
+    #define RL_MALLOC(133,7055
+    #define RL_CALLOC(136,7123
+    #define RL_REALLOC(139,7194
+    #define RL_FREE(142,7265
+    #define CLITERAL(149,7553
+    #define CLITERAL(151,7596
+#define RL_COLOR_TYPE165,8244
+#define RL_RECTANGLE_TYPE166,8266
+#define RL_VECTOR2_TYPE167,8292
+#define RL_VECTOR3_TYPE168,8316
+#define RL_VECTOR4_TYPE169,8340
+#define RL_QUATERNION_TYPE170,8364
+#define RL_MATRIX_TYPE171,8391
+#define LIGHTGRAY 175,8513
+#define GRAY 176,8586
+#define DARKGRAY 177,8653
+#define YELLOW 178,8725
+#define GOLD 179,8794
+#define ORANGE 180,8861
+#define PINK 181,8930
+#define RED 182,8997
+#define MAROON 183,9063
+#define GREEN 184,9132
+#define LIME 185,9200
+#define DARKGREEN 186,9267
+#define SKYBLUE 187,9340
+#define BLUE 188,9411
+#define DARKBLUE 189,9478
+#define PURPLE 190,9550
+#define VIOLET 191,9619
+#define DARKPURPLE 192,9688
+#define BEIGE 193,9762
+#define BROWN 194,9830
+#define DARKBROWN 195,9898
+#define WHITE 197,9972
+#define BLACK 198,10040
+#define BLANK 199,10108
+#define MAGENTA 200,10190
+#define RAYWHITE 201,10260
+    typedef enum bool 210,10730
+    typedef enum bool { false 210,10730
+    typedef enum bool { false = 0, true 210,10730
+    typedef enum bool { false = 0, true = !false } bool;210,10730
+    #define RL_BOOL_TYPE211,10787
+typedef struct Vector2 215,10845
+    float x;216,10870
+    float y;217,10920
+} Vector2;218,10970
+typedef struct Vector3 221,11007
+    float x;222,11032
+    float y;223,11082
+    float z;224,11132
+} Vector3;225,11182
+typedef struct Vector4 228,11219
+    float x;229,11244
+    float y;230,11294
+    float z;231,11344
+    float w;232,11394
+} Vector4;233,11444
+typedef Vector4 Quaternion;236,11500
+typedef struct Matrix 239,11597
+    float m0,240,11621
+    float m0, m4,240,11621
+    float m0, m4, m8,240,11621
+    float m0, m4, m8, m12;240,11621
+    float m1,241,11684
+    float m1, m5,241,11684
+    float m1, m5, m9,241,11684
+    float m1, m5, m9, m13;241,11684
+    float m2,242,11748
+    float m2, m6,242,11748
+    float m2, m6, m10,242,11748
+    float m2, m6, m10, m14;242,11748
+    float m3,243,11811
+    float m3, m7,243,11811
+    float m3, m7, m11,243,11811
+    float m3, m7, m11, m15;243,11811
+} Matrix;244,11875
+typedef struct Color 247,11927
+    unsigned char r;248,11950
+    unsigned char g;249,11997
+    unsigned char b;250,12046
+    unsigned char a;251,12094
+} Color;252,12143
+typedef struct Rectangle 255,12180
+    float x;256,12207
+    float y;257,12275
+    float width;258,12343
+    float height;259,12390
+} Rectangle;260,12438
+typedef struct Image 263,12500
+    void *data;data264,12523
+    int width;265,12569
+    int height;266,12617
+    int mipmaps;267,12666
+    int format;268,12725
+} Image;269,12787
+typedef struct Texture 272,12846
+    unsigned int id;273,12871
+    int width;274,12920
+    int height;275,12970
+    int mipmaps;276,13021
+    int format;277,13080
+} Texture;278,13142
+typedef Texture Texture2D;281,13184
+typedef Texture TextureCubemap;284,13247
+typedef struct RenderTexture 287,13324
+    unsigned int id;288,13355
+    Texture texture;289,13415
+    Texture depth;290,13478
+} RenderTexture;291,13541
+typedef RenderTexture RenderTexture2D;294,13601
+typedef struct NPatchInfo 297,13676
+    Rectangle source;298,13704
+    int left;299,13760
+    int top;300,13810
+    int right;301,13859
+    int bottom;302,13910
+    int layout;303,13962
+} NPatchInfo;304,14032
+typedef struct GlyphInfo 307,14089
+    int value;308,14116
+    int offsetX;309,14173
+    int offsetY;310,14236
+    int advanceX;311,14299
+    Image image;312,14359
+} GlyphInfo;313,14411
+typedef struct Font 316,14472
+    int baseSize;317,14494
+    int glyphCount;318,14558
+    int glyphPadding;319,14616
+    Texture2D texture;320,14683
+    Rectangle *recs;recs321,14750
+    GlyphInfo *glyphs;glyphs322,14818
+} Font;323,14866
+typedef struct Camera3D 326,14927
+    Vector3 position;327,14953
+    Vector3 target;328,15000
+    Vector3 up;329,15057
+    float fovy;330,15130
+    int projection;331,15263
+} Camera3D;332,15355
+typedef Camera3D Camera;334,15368
+typedef struct Camera2D 337,15497
+    Vector2 offset;338,15523
+    Vector2 target;339,15595
+    float rotation;340,15667
+    float zoom;341,15725
+} Camera2D;342,15805
+typedef struct Mesh 345,15851
+    int vertexCount;346,15873
+    int triangleCount;347,15940
+    float *vertices;vertices350,16046
+    float *texcoords;texcoords351,16147
+    float *texcoords2;texcoords2352,16258
+    float *normals;normals353,16376
+    float *tangents;tangents354,16476
+    unsigned char *colors;colors355,16578
+    unsigned short *indices;indices356,16682
+    float *animVertices;animVertices359,16798
+    float *animNormals;animNormals360,16885
+    unsigned char *boneIds;boneIds361,16963
+    float *boneWeights;boneWeights362,17096
+    Matrix *boneMatrices;boneMatrices363,17214
+    int boneCount;364,17284
+    unsigned int vaoId;367,17358
+    unsigned int *vboId;vboId368,17419
+} Mesh;369,17504
+typedef struct Shader 372,17523
+    unsigned int id;373,17547
+    int *locs;locs374,17596
+} Shader;375,17676
+typedef struct MaterialMap 378,17702
+    Texture2D texture;379,17731
+    Color color;380,17783
+    float value;381,17833
+} MaterialMap;382,17883
+typedef struct Material 385,17937
+    Shader shader;386,17963
+    MaterialMap *maps;maps387,18010
+    float params[params388,18081
+} Material;389,18154
+typedef struct Transform 392,18208
+    Vector3 translation;393,18235
+    Quaternion rotation;394,18278
+    Vector3 scale;395,18318
+} Transform;396,18355
+typedef struct BoneInfo 399,18402
+    char name[name400,18428
+    int parent;401,18469
+} BoneInfo;402,18512
+typedef struct Model 405,18572
+    Matrix transform;406,18595
+    int meshCount;408,18650
+    int materialCount;409,18698
+    Mesh *meshes;meshes410,18749
+    Material *materials;materials411,18793
+    int *meshMaterial;meshMaterial412,18840
+    int boneCount;415,18915
+    BoneInfo *bones;bones416,18962
+    Transform *bindPose;bindPose417,19022
+} Model;418,19086
+typedef struct ModelAnimation 421,19114
+    int boneCount;422,19146
+    int frameCount;423,19193
+    BoneInfo *bones;bones424,19251
+    Transform **framePoses;framePoses425,19311
+    char name[name426,19363
+} ModelAnimation;427,19409
+typedef struct Ray 430,19455
+    Vector3 position;431,19476
+    Vector3 direction;432,19529
+} Ray;433,19587
+typedef struct RayCollision 436,19632
+    bool hit;437,19662
+    float distance;438,19720
+    Vector3 point;439,19779
+    Vector3 normal;440,19835
+} RayCollision;441,19888
+typedef struct BoundingBox 444,19920
+    Vector3 min;445,19949
+    Vector3 max;446,20006
+} BoundingBox;447,20063
+typedef struct Wave 450,20104
+    unsigned int frameCount;451,20126
+    unsigned int sampleRate;452,20207
+    unsigned int sampleSize;453,20273
+    unsigned int channels;454,20366
+    void *data;data455,20444
+} Wave;456,20499
+typedef struct rAudioBuffer rAudioBuffer;460,20602
+typedef struct rAudioProcessor rAudioProcessor;461,20644
+typedef struct AudioStream 464,20729
+    rAudioBuffer *buffer;buffer465,20758
+    rAudioProcessor *processor;processor466,20843
+    unsigned int sampleRate;468,20940
+    unsigned int sampleSize;469,21006
+    unsigned int channels;470,21099
+} AudioStream;471,21177
+typedef struct Sound 474,21202
+    AudioStream stream;475,21225
+    unsigned int frameCount;476,21273
+} Sound;477,21354
+typedef struct Music 480,21440
+    AudioStream stream;481,21463
+    unsigned int frameCount;482,21511
+    bool looping;483,21592
+    int ctxType;485,21649
+    void *ctxData;ctxData486,21723
+} Music;487,21794
+typedef struct VrDeviceInfo 490,21860
+    int hResolution;491,21890
+    int vResolution;492,21961
+    float hScreenSize;493,22030
+    float vScreenSize;494,22095
+    float eyeToScreenDistance;495,22158
+    float lensSeparationDistance;496,22240
+    float interpupillaryDistance;497,22314
+    float lensDistortionValues[lensDistortionValues498,22393
+    float chromaAbCorrection[chromaAbCorrection499,22468
+} VrDeviceInfo;500,22550
+typedef struct VrStereoConfig 503,22634
+    Matrix projection[projection504,22666
+    Matrix viewOffset[viewOffset505,22738
+    float leftLensCenter[leftLensCenter506,22811
+    float rightLensCenter[rightLensCenter507,22870
+    float leftScreenCenter[leftScreenCenter508,22930
+    float rightScreenCenter[rightScreenCenter509,22991
+    float scale[scale510,23053
+    float scaleIn[scaleIn511,23112
+} VrStereoConfig;512,23174
+typedef struct FilePathList 515,23211
+    unsigned int capacity;516,23241
+    unsigned int count;517,23302
+    char **paths;paths518,23365
+} FilePathList;519,23422
+typedef struct AutomationEvent 522,23459
+    unsigned int frame;523,23492
+    unsigned int type;524,23543
+    int params[params525,23615
+} AutomationEvent;526,23685
+typedef struct AutomationEventList 529,23730
+    unsigned int capacity;530,23767
+    unsigned int count;531,23849
+    AutomationEvent *events;events532,23909
+} AutomationEventList;533,23963
+    FLAG_VSYNC_HINT 542,24328
+    FLAG_FULLSCREEN_MODE 543,24409
+    FLAG_WINDOW_RESIZABLE 544,24489
+    FLAG_WINDOW_UNDECORATED 545,24566
+    FLAG_WINDOW_HIDDEN 546,24666
+    FLAG_WINDOW_MINIMIZED 547,24732
+    FLAG_WINDOW_MAXIMIZED 548,24812
+    FLAG_WINDOW_UNFOCUSED 549,24904
+    FLAG_WINDOW_TOPMOST 550,24977
+    FLAG_WINDOW_ALWAYS_RUN 551,25052
+    FLAG_WINDOW_TRANSPARENT 552,25144
+    FLAG_WINDOW_HIGHDPI 553,25228
+    FLAG_WINDOW_MOUSE_PASSTHROUGH 554,25298
+    FLAG_BORDERLESS_WINDOWED_MODE 555,25427
+    FLAG_MSAA_4X_HINT 556,25525
+    FLAG_INTERLACED_HINT 557,25600
+} ConfigFlags;558,25701
+    LOG_ALL 563,25788
+    LOG_TRACE,564,25832
+    LOG_DEBUG,565,25905
+    LOG_INFO,566,26016
+    LOG_WARNING,567,26089
+    LOG_ERROR,568,26162
+    LOG_FATAL,569,26235
+    LOG_NONE 570,26319
+} TraceLogLevel;571,26362
+    KEY_NULL 577,26523
+    KEY_APOSTROPHE 579,26622
+    KEY_COMMA 580,26668
+    KEY_MINUS 581,26714
+    KEY_PERIOD 582,26760
+    KEY_SLASH 583,26806
+    KEY_ZERO 584,26852
+    KEY_ONE 585,26898
+    KEY_TWO 586,26944
+    KEY_THREE 587,26990
+    KEY_FOUR 588,27036
+    KEY_FIVE 589,27082
+    KEY_SIX 590,27128
+    KEY_SEVEN 591,27174
+    KEY_EIGHT 592,27220
+    KEY_NINE 593,27266
+    KEY_SEMICOLON 594,27312
+    KEY_EQUAL 595,27358
+    KEY_A 596,27404
+    KEY_B 597,27454
+    KEY_C 598,27504
+    KEY_D 599,27554
+    KEY_E 600,27604
+    KEY_F 601,27654
+    KEY_G 602,27704
+    KEY_H 603,27754
+    KEY_I 604,27804
+    KEY_J 605,27854
+    KEY_K 606,27904
+    KEY_L 607,27954
+    KEY_M 608,28004
+    KEY_N 609,28054
+    KEY_O 610,28104
+    KEY_P 611,28154
+    KEY_Q 612,28204
+    KEY_R 613,28254
+    KEY_S 614,28304
+    KEY_T 615,28354
+    KEY_U 616,28404
+    KEY_V 617,28454
+    KEY_W 618,28504
+    KEY_X 619,28554
+    KEY_Y 620,28604
+    KEY_Z 621,28654
+    KEY_LEFT_BRACKET 622,28704
+    KEY_BACKSLASH 623,28750
+    KEY_RIGHT_BRACKET 624,28798
+    KEY_GRAVE 625,28844
+    KEY_SPACE 627,28911
+    KEY_ESCAPE 628,28961
+    KEY_ENTER 629,29009
+    KEY_TAB 630,29059
+    KEY_BACKSPACE 631,29107
+    KEY_INSERT 632,29161
+    KEY_DELETE 633,29209
+    KEY_RIGHT 634,29257
+    KEY_LEFT 635,29314
+    KEY_DOWN 636,29370
+    KEY_UP 637,29426
+    KEY_PAGE_UP 638,29480
+    KEY_PAGE_DOWN 639,29532
+    KEY_HOME 640,29586
+    KEY_END 641,29635
+    KEY_CAPS_LOCK 642,29683
+    KEY_SCROLL_LOCK 643,29737
+    KEY_NUM_LOCK 644,29793
+    KEY_PRINT_SCREEN 645,29846
+    KEY_PAUSE 646,29903
+    KEY_F1 647,29953
+    KEY_F2 648,30000
+    KEY_F3 649,30047
+    KEY_F4 650,30094
+    KEY_F5 651,30141
+    KEY_F6 652,30188
+    KEY_F7 653,30235
+    KEY_F8 654,30282
+    KEY_F9 655,30329
+    KEY_F10 656,30376
+    KEY_F11 657,30424
+    KEY_F12 658,30472
+    KEY_LEFT_SHIFT 659,30520
+    KEY_LEFT_CONTROL 660,30575
+    KEY_LEFT_ALT 661,30632
+    KEY_LEFT_SUPER 662,30685
+    KEY_RIGHT_SHIFT 663,30740
+    KEY_RIGHT_CONTROL 664,30796
+    KEY_RIGHT_ALT 665,30854
+    KEY_RIGHT_SUPER 666,30908
+    KEY_KB_MENU 667,30964
+    KEY_KP_0 669,31035
+    KEY_KP_1 670,31088
+    KEY_KP_2 671,31141
+    KEY_KP_3 672,31194
+    KEY_KP_4 673,31247
+    KEY_KP_5 674,31300
+    KEY_KP_6 675,31353
+    KEY_KP_7 676,31406
+    KEY_KP_8 677,31459
+    KEY_KP_9 678,31512
+    KEY_KP_DECIMAL 679,31565
+    KEY_KP_DIVIDE 680,31618
+    KEY_KP_MULTIPLY 681,31671
+    KEY_KP_SUBTRACT 682,31724
+    KEY_KP_ADD 683,31777
+    KEY_KP_ENTER 684,31830
+    KEY_KP_EQUAL 685,31887
+    KEY_BACK 687,31967
+    KEY_MENU 688,32031
+    KEY_VOLUME_UP 689,32095
+    KEY_VOLUME_DOWN 690,32164
+} KeyboardKey;691,32235
+#define MOUSE_LEFT_BUTTON 694,32311
+#define MOUSE_RIGHT_BUTTON 695,32357
+#define MOUSE_MIDDLE_BUTTON 696,32404
+    MOUSE_BUTTON_LEFT 700,32485
+    MOUSE_BUTTON_RIGHT 701,32542
+    MOUSE_BUTTON_MIDDLE 702,32600
+    MOUSE_BUTTON_SIDE 703,32675
+    MOUSE_BUTTON_EXTRA 704,32756
+    MOUSE_BUTTON_FORWARD 705,32838
+    MOUSE_BUTTON_BACK 706,32922
+} MouseButton;707,33003
+    MOUSE_CURSOR_DEFAULT 711,33050
+    MOUSE_CURSOR_ARROW 712,33115
+    MOUSE_CURSOR_IBEAM 713,33170
+    MOUSE_CURSOR_CROSSHAIR 714,33239
+    MOUSE_CURSOR_POINTING_HAND 715,33294
+    MOUSE_CURSOR_RESIZE_EW 716,33358
+    MOUSE_CURSOR_RESIZE_NS 717,33436
+    MOUSE_CURSOR_RESIZE_NWSE 718,33512
+    MOUSE_CURSOR_RESIZE_NESW 719,33613
+    MOUSE_CURSOR_RESIZE_ALL 720,33718
+    MOUSE_CURSOR_NOT_ALLOWED 721,33806
+} MouseCursor;722,33881
+    GAMEPAD_BUTTON_UNKNOWN 726,33931
+    GAMEPAD_BUTTON_LEFT_FACE_UP,727,34014
+    GAMEPAD_BUTTON_LEFT_FACE_RIGHT,728,34085
+    GAMEPAD_BUTTON_LEFT_FACE_DOWN,729,34159
+    GAMEPAD_BUTTON_LEFT_FACE_LEFT,730,34232
+    GAMEPAD_BUTTON_RIGHT_FACE_UP,731,34305
+    GAMEPAD_BUTTON_RIGHT_FACE_RIGHT,732,34402
+    GAMEPAD_BUTTON_RIGHT_FACE_DOWN,733,34500
+    GAMEPAD_BUTTON_RIGHT_FACE_LEFT,734,34596
+    GAMEPAD_BUTTON_LEFT_TRIGGER_1,735,34693
+    GAMEPAD_BUTTON_LEFT_TRIGGER_2,736,34805
+    GAMEPAD_BUTTON_RIGHT_TRIGGER_1,737,34918
+    GAMEPAD_BUTTON_RIGHT_TRIGGER_2,738,35031
+    GAMEPAD_BUTTON_MIDDLE_LEFT,739,35145
+    GAMEPAD_BUTTON_MIDDLE,740,35240
+    GAMEPAD_BUTTON_MIDDLE_RIGHT,741,35345
+    GAMEPAD_BUTTON_LEFT_THUMB,742,35440
+    GAMEPAD_BUTTON_RIGHT_THUMB 743,35520
+} GamepadButton;744,35601
+    GAMEPAD_AXIS_LEFT_X 748,35650
+    GAMEPAD_AXIS_LEFT_Y 749,35719
+    GAMEPAD_AXIS_RIGHT_X 750,35788
+    GAMEPAD_AXIS_RIGHT_Y 751,35858
+    GAMEPAD_AXIS_LEFT_TRIGGER 752,35928
+    GAMEPAD_AXIS_RIGHT_TRIGGER 753,36022
+} GamepadAxis;754,36117
+    MATERIAL_MAP_ALBEDO 758,36170
+    MATERIAL_MAP_METALNESS,759,36257
+    MATERIAL_MAP_NORMAL,760,36348
+    MATERIAL_MAP_ROUGHNESS,761,36403
+    MATERIAL_MAP_OCCLUSION,762,36461
+    MATERIAL_MAP_EMISSION,763,36527
+    MATERIAL_MAP_HEIGHT,764,36584
+    MATERIAL_MAP_CUBEMAP,765,36642
+    MATERIAL_MAP_IRRADIANCE,766,36731
+    MATERIAL_MAP_PREFILTER,767,36823
+    MATERIAL_MAP_BRDF 768,36914
+} MaterialMapIndex;769,36967
+#define MATERIAL_MAP_DIFFUSE 771,36988
+#define MATERIAL_MAP_SPECULAR 772,37042
+    SHADER_LOC_VERTEX_POSITION 776,37140
+    SHADER_LOC_VERTEX_TEXCOORD01,777,37223
+    SHADER_LOC_VERTEX_TEXCOORD02,778,37308
+    SHADER_LOC_VERTEX_NORMAL,779,37393
+    SHADER_LOC_VERTEX_TANGENT,780,37474
+    SHADER_LOC_VERTEX_COLOR,781,37556
+    SHADER_LOC_MATRIX_MVP,782,37636
+    SHADER_LOC_MATRIX_VIEW,783,37730
+    SHADER_LOC_MATRIX_PROJECTION,784,37826
+    SHADER_LOC_MATRIX_MODEL,785,37909
+    SHADER_LOC_MATRIX_NORMAL,786,37999
+    SHADER_LOC_VECTOR_VIEW,787,38078
+    SHADER_LOC_COLOR_DIFFUSE,788,38155
+    SHADER_LOC_COLOR_SPECULAR,789,38241
+    SHADER_LOC_COLOR_AMBIENT,790,38328
+    SHADER_LOC_MAP_ALBEDO,791,38414
+    SHADER_LOC_MAP_METALNESS,792,38530
+    SHADER_LOC_MAP_NORMAL,793,38650
+    SHADER_LOC_MAP_ROUGHNESS,794,38732
+    SHADER_LOC_MAP_OCCLUSION,795,38817
+    SHADER_LOC_MAP_EMISSION,796,38902
+    SHADER_LOC_MAP_HEIGHT,797,38986
+    SHADER_LOC_MAP_CUBEMAP,798,39068
+    SHADER_LOC_MAP_IRRADIANCE,799,39153
+    SHADER_LOC_MAP_PREFILTER,800,39241
+    SHADER_LOC_MAP_BRDF,801,39328
+    SHADER_LOC_VERTEX_BONEIDS,802,39408
+    SHADER_LOC_VERTEX_BONEWEIGHTS,803,39490
+    SHADER_LOC_BONE_MATRICES 804,39576
+} ShaderLocationIndex;805,39672
+#define SHADER_LOC_MAP_DIFFUSE 807,39696
+#define SHADER_LOC_MAP_SPECULAR 808,39754
+    SHADER_UNIFORM_FLOAT 812,39859
+    SHADER_UNIFORM_VEC2,813,39925
+    SHADER_UNIFORM_VEC3,814,40000
+    SHADER_UNIFORM_VEC4,815,40075
+    SHADER_UNIFORM_INT,816,40150
+    SHADER_UNIFORM_IVEC2,817,40214
+    SHADER_UNIFORM_IVEC3,818,40288
+    SHADER_UNIFORM_IVEC4,819,40362
+    SHADER_UNIFORM_SAMPLER2D 820,40436
+} ShaderUniformDataType;821,40506
+    SHADER_ATTRIB_FLOAT 825,40578
+    SHADER_ATTRIB_VEC2,826,40646
+    SHADER_ATTRIB_VEC3,827,40723
+    SHADER_ATTRIB_VEC4 828,40800
+} ShaderAttributeDataType;829,40877
+    PIXELFORMAT_UNCOMPRESSED_GRAYSCALE 834,40993
+    PIXELFORMAT_UNCOMPRESSED_GRAY_ALPHA,835,41067
+    PIXELFORMAT_UNCOMPRESSED_R5G6B5,836,41135
+    PIXELFORMAT_UNCOMPRESSED_R8G8B8,837,41189
+    PIXELFORMAT_UNCOMPRESSED_R5G5B5A1,838,41243
+    PIXELFORMAT_UNCOMPRESSED_R4G4B4A4,839,41311
+    PIXELFORMAT_UNCOMPRESSED_R8G8B8A8,840,41379
+    PIXELFORMAT_UNCOMPRESSED_R32,841,41433
+    PIXELFORMAT_UNCOMPRESSED_R32G32B32,842,41507
+    PIXELFORMAT_UNCOMPRESSED_R32G32B32A32,843,41584
+    PIXELFORMAT_UNCOMPRESSED_R16,844,41661
+    PIXELFORMAT_UNCOMPRESSED_R16G16B16,845,41740
+    PIXELFORMAT_UNCOMPRESSED_R16G16B16A16,846,41822
+    PIXELFORMAT_COMPRESSED_DXT1_RGB,847,41904
+    PIXELFORMAT_COMPRESSED_DXT1_RGBA,848,41968
+    PIXELFORMAT_COMPRESSED_DXT3_RGBA,849,42035
+    PIXELFORMAT_COMPRESSED_DXT5_RGBA,850,42088
+    PIXELFORMAT_COMPRESSED_ETC1_RGB,851,42141
+    PIXELFORMAT_COMPRESSED_ETC2_RGB,852,42194
+    PIXELFORMAT_COMPRESSED_ETC2_EAC_RGBA,853,42247
+    PIXELFORMAT_COMPRESSED_PVRT_RGB,854,42300
+    PIXELFORMAT_COMPRESSED_PVRT_RGBA,855,42353
+    PIXELFORMAT_COMPRESSED_ASTC_4x4_RGBA,856,42406
+    PIXELFORMAT_COMPRESSED_ASTC_8x8_RGBA 857,42459
+} PixelFormat;858,42512
+    TEXTURE_FILTER_POINT 864,42717
+    TEXTURE_FILTER_BILINEAR,865,42800
+    TEXTURE_FILTER_TRILINEAR,866,42864
+    TEXTURE_FILTER_ANISOTROPIC_4X,867,42953
+    TEXTURE_FILTER_ANISOTROPIC_8X,868,43025
+    TEXTURE_FILTER_ANISOTROPIC_16X,869,43097
+} TextureFilter;870,43170
+    TEXTURE_WRAP_REPEAT 874,43236
+    TEXTURE_WRAP_CLAMP,875,43313
+    TEXTURE_WRAP_MIRROR_REPEAT,876,43403
+    TEXTURE_WRAP_MIRROR_CLAMP 877,43496
+} TextureWrap;878,43598
+    CUBEMAP_LAYOUT_AUTO_DETECT 882,43648
+    CUBEMAP_LAYOUT_LINE_VERTICAL,883,43728
+    CUBEMAP_LAYOUT_LINE_HORIZONTAL,884,43823
+    CUBEMAP_LAYOUT_CROSS_THREE_BY_FOUR,885,43920
+    CUBEMAP_LAYOUT_CROSS_FOUR_BY_THREE 886,44019
+} CubemapLayout;887,44117
+    FONT_DEFAULT 891,44190
+    FONT_BITMAP,892,44267
+    FONT_SDF 893,44347
+} FontType;894,44432
+    BLEND_ALPHA 898,44498
+    BLEND_ADDITIVE,899,44580
+    BLEND_MULTIPLIED,900,44648
+    BLEND_ADD_COLORS,901,44721
+    BLEND_SUBTRACT_COLORS,902,44803
+    BLEND_ALPHA_PREMULTIPLY,903,44890
+    BLEND_CUSTOM,904,44976
+    BLEND_CUSTOM_SEPARATE 905,45085
+} BlendMode;906,45221
+    GESTURE_NONE 911,45329
+    GESTURE_TAP 912,45379
+    GESTURE_DOUBLETAP 913,45430
+    GESTURE_HOLD 914,45488
+    GESTURE_DRAG 915,45540
+    GESTURE_SWIPE_RIGHT 916,45592
+    GESTURE_SWIPE_LEFT 917,45651
+    GESTURE_SWIPE_UP 918,45709
+    GESTURE_SWIPE_DOWN 919,45765
+    GESTURE_PINCH_IN 920,45823
+    GESTURE_PINCH_OUT 921,45879
+} Gesture;922,45936
+    CAMERA_CUSTOM 926,45986
+    CAMERA_FREE,927,46089
+    CAMERA_ORBITAL,928,46145
+    CAMERA_FIRST_PERSON,929,46230
+    CAMERA_THIRD_PERSON 930,46289
+} CameraMode;931,46348
+    CAMERA_PERSPECTIVE 935,46399
+    CAMERA_ORTHOGRAPHIC 936,46461
+} CameraProjection;937,46524
+    NPATCH_NINE_PATCH 941,46578
+    NPATCH_THREE_PATCH_VERTICAL,942,46642
+    NPATCH_THREE_PATCH_HORIZONTAL 943,46706
+} NPatchLayout;944,46770
+typedef void (*TraceLogCallback)TraceLogCallback948,46892
+typedef unsigned char *(*LoadFileDataCallback)LoadFileDataCallback949,47013
+typedef bool (*SaveFileDataCallback)SaveFileDataCallback950,47129
+typedef char *(*LoadFileTextCallback)LoadFileTextCallback951,47245
+typedef bool (*SaveFileTextCallback)SaveFileTextCallback952,47343
+#define GetMouseRay 1063,57723
+typedef void (*AudioCallback)AudioCallback1624,122784
+
+raymath.h,9394
+#define RAYMATH_H55,2931
+        #define RMAPI 64,3250
+        #define RMAPI 66,3407
+        #define RMAPI 68,3589
+        #define RMAPI 70,3707
+    #define RMAPI 73,3822
+        #define RMAPI 76,3951
+        #define RMAPI 78,4054
+    #define PI 87,4369
+    #define EPSILON 91,4432
+    #define DEG2RAD 95,4486
+    #define RAD2DEG 99,4542
+    #define MatrixToFloat(104,4635
+    #define Vector3ToFloat(109,4753
+typedef struct Vector2 117,5069
+    float x;118,5094
+    float y;119,5107
+} Vector2;120,5120
+#define RL_VECTOR2_TYPE121,5131
+typedef struct Vector3 126,5209
+    float x;127,5234
+    float y;128,5247
+    float z;129,5260
+} Vector3;130,5273
+#define RL_VECTOR3_TYPE131,5284
+typedef struct Vector4 136,5362
+    float x;137,5387
+    float y;138,5400
+    float z;139,5413
+    float w;140,5426
+} Vector4;141,5439
+#define RL_VECTOR4_TYPE142,5450
+typedef Vector4 Quaternion;147,5534
+#define RL_QUATERNION_TYPE148,5562
+typedef struct Matrix 153,5689
+    float m0,154,5713
+    float m0, m4,154,5713
+    float m0, m4, m8,154,5713
+    float m0, m4, m8, m12;154,5713
+    float m1,155,5780
+    float m1, m5,155,5780
+    float m1, m5, m9,155,5780
+    float m1, m5, m9, m13;155,5780
+    float m2,156,5848
+    float m2, m6,156,5848
+    float m2, m6, m10,156,5848
+    float m2, m6, m10, m14;156,5848
+    float m3,157,5915
+    float m3, m7,157,5915
+    float m3, m7, m11,157,5915
+    float m3, m7, m11, m15;157,5915
+} Matrix;158,5983
+#define RL_MATRIX_TYPE159,5993
+typedef struct float3 163,6110
+    float v[v164,6134
+} float3;165,6150
+typedef struct float16 167,6161
+    float v[v168,6186
+} float16;169,6203
+RMAPI float Clamp(178,6570
+RMAPI float Lerp(188,6785
+RMAPI float Normalize(196,6958
+RMAPI float Remap(204,7148
+RMAPI float Wrap(212,7415
+RMAPI int FloatEquals(220,7617
+    #define EPSILON 223,7681
+RMAPI Vector2 Vector2Zero(236,8081
+RMAPI Vector2 Vector2One(244,8212
+RMAPI Vector2 Vector2Add(252,8334
+RMAPI Vector2 Vector2AddValue(260,8489
+RMAPI Vector2 Vector2Subtract(268,8647
+RMAPI Vector2 Vector2SubtractValue(276,8811
+RMAPI float Vector2Length(284,8967
+RMAPI float Vector2LengthSqr(292,9112
+RMAPI float Vector2DotProduct(300,9256
+RMAPI float Vector2Distance(308,9421
+RMAPI float Vector2DistanceSqr(316,9632
+RMAPI float Vector2Angle(325,9885
+RMAPI float Vector2LineAngle(340,10246
+RMAPI Vector2 Vector2Scale(351,10540
+RMAPI Vector2 Vector2Multiply(359,10692
+RMAPI Vector2 Vector2Negate(367,10835
+RMAPI Vector2 Vector2Divide(375,10963
+RMAPI Vector2 Vector2Normalize(383,11116
+RMAPI Vector2 Vector2Transform(399,11436
+RMAPI Vector2 Vector2Lerp(414,11768
+RMAPI Vector2 Vector2Reflect(425,12014
+RMAPI Vector2 Vector2Min(438,12337
+RMAPI Vector2 Vector2Max(449,12553
+RMAPI Vector2 Vector2Rotate(460,12750
+RMAPI Vector2 Vector2MoveTowards(474,13031
+RMAPI Vector2 Vector2Invert(493,13507
+RMAPI Vector2 Vector2Clamp(502,13715
+RMAPI Vector2 Vector2ClampValue(513,13997
+RMAPI int Vector2Equals(540,14565
+    #define EPSILON 543,14635
+RMAPI Vector2 Vector2Refract(557,15201
+RMAPI Vector3 Vector3Zero(582,15801
+RMAPI Vector3 Vector3One(590,15938
+RMAPI Vector3 Vector3Add(598,16056
+RMAPI Vector3 Vector3AddValue(606,16224
+RMAPI Vector3 Vector3Subtract(614,16383
+RMAPI Vector3 Vector3SubtractValue(622,16560
+RMAPI Vector3 Vector3Scale(630,16729
+RMAPI Vector3 Vector3Multiply(638,16896
+RMAPI Vector3 Vector3CrossProduct(646,17072
+RMAPI Vector3 Vector3Perpendicular(654,17294
+RMAPI float Vector3Length(683,17946
+RMAPI float Vector3LengthSqr(691,18103
+RMAPI float Vector3DotProduct(699,18259
+RMAPI float Vector3Distance(707,18436
+RMAPI float Vector3DistanceSqr(720,18715
+RMAPI float Vector3Angle(733,18980
+RMAPI Vector3 Vector3Negate(746,19378
+RMAPI Vector3 Vector3Divide(754,19512
+RMAPI Vector3 Vector3Normalize(762,19676
+RMAPI Vector3 Vector3Project(780,20037
+RMAPI Vector3 Vector3Reject(797,20412
+RMAPI void Vector3OrthoNormalize(816,20893
+RMAPI Vector3 Vector3Transform(849,21806
+RMAPI Vector3 Vector3RotateByQuaternion(865,22189
+RMAPI Vector3 Vector3RotateByAxisAngle(877,22704
+RMAPI Vector3 Vector3MoveTowards(929,23934
+RMAPI Vector3 Vector3Lerp(950,24520
+RMAPI Vector3 Vector3CubicHermite(963,24975
+RMAPI Vector3 Vector3Reflect(978,25807
+RMAPI Vector3 Vector3Min(996,26297
+RMAPI Vector3 Vector3Max(1008,26547
+RMAPI Vector3 Vector3Barycenter(1021,26894
+RMAPI Vector3 Vector3Unproject(1045,27993
+RMAPI float3 Vector3ToFloatV(1128,32774
+RMAPI Vector3 Vector3Invert(1140,32963
+RMAPI Vector3 Vector3Clamp(1149,33181
+RMAPI Vector3 Vector3ClampValue(1161,33499
+RMAPI int Vector3Equals(1189,34109
+    #define EPSILON 1192,34179
+RMAPI Vector3 Vector3Refract(1207,34841
+RMAPI Vector4 Vector4Zero(1232,35453
+RMAPI Vector4 Vector4One(1238,35558
+RMAPI Vector4 Vector4Add(1244,35662
+RMAPI Vector4 Vector4AddValue(1255,35848
+RMAPI Vector4 Vector4Subtract(1266,36029
+RMAPI Vector4 Vector4SubtractValue(1277,36220
+RMAPI float Vector4Length(1288,36406
+RMAPI float Vector4LengthSqr(1294,36540
+RMAPI float Vector4DotProduct(1300,36670
+RMAPI float Vector4Distance(1307,36858
+RMAPI float Vector4DistanceSqr(1316,37145
+RMAPI Vector4 Vector4Scale(1325,37379
+RMAPI Vector4 Vector4Multiply(1332,37552
+RMAPI Vector4 Vector4Negate(1339,37716
+RMAPI Vector4 Vector4Divide(1346,37855
+RMAPI Vector4 Vector4Normalize(1353,38029
+RMAPI Vector4 Vector4Min(1371,38440
+RMAPI Vector4 Vector4Max(1384,38724
+RMAPI Vector4 Vector4Lerp(1397,39017
+RMAPI Vector4 Vector4MoveTowards(1410,39341
+RMAPI Vector4 Vector4Invert(1433,39983
+RMAPI int Vector4Equals(1440,40163
+    #define EPSILON 1443,40233
+RMAPI float MatrixDeterminant(1459,40929
+RMAPI float MatrixTrace(1480,41924
+RMAPI Matrix MatrixTranspose(1488,42073
+RMAPI Matrix MatrixInvert(1513,42589
+RMAPI Matrix MatrixIdentity(1560,44485
+RMAPI Matrix MatrixAdd(1571,44750
+RMAPI Matrix MatrixSubtract(1596,45487
+RMAPI Matrix MatrixMultiply(1622,46279
+RMAPI Matrix MatrixTranslate(1647,47923
+RMAPI Matrix MatrixRotate(1659,48272
+RMAPI Matrix MatrixRotateX(1704,49284
+RMAPI Matrix MatrixRotateY(1724,49787
+RMAPI Matrix MatrixRotateZ(1744,50290
+RMAPI Matrix MatrixRotateXYZ(1765,50795
+RMAPI Matrix MatrixRotateZYX(1796,51665
+RMAPI Matrix MatrixScale(1831,52356
+RMAPI Matrix MatrixFrustum(1842,52647
+RMAPI Matrix MatrixPerspective(1875,53559
+RMAPI Matrix MatrixOrtho(1901,54383
+RMAPI Matrix MatrixLookAt(1930,55176
+RMAPI float16 MatrixToFloatV(1985,56750
+RMAPI Quaternion QuaternionAdd(2014,57516
+RMAPI Quaternion QuaternionAddValue(2022,57714
+RMAPI Quaternion QuaternionSubtract(2030,57898
+RMAPI Quaternion QuaternionSubtractValue(2038,58106
+RMAPI Quaternion QuaternionIdentity(2046,58294
+RMAPI float QuaternionLength(2054,58452
+RMAPI Quaternion QuaternionNormalize(2062,58618
+RMAPI Quaternion QuaternionInvert(2079,59006
+RMAPI Quaternion QuaternionMultiply(2099,59418
+RMAPI Quaternion QuaternionScale(2115,59909
+RMAPI Quaternion QuaternionDivide(2128,60146
+RMAPI Quaternion QuaternionLerp(2136,60365
+RMAPI Quaternion QuaternionNlerp(2149,60741
+RMAPI Quaternion QuaternionSlerp(2174,61467
+    #define EPSILON 2179,61600
+RMAPI Quaternion QuaternionCubicHermiteSpline(2221,62985
+RMAPI Quaternion QuaternionFromVector3ToVector3(2246,63768
+RMAPI Quaternion QuaternionFromMatrix(2274,64676
+RMAPI Matrix QuaternionToMatrix(2338,66574
+RMAPI Quaternion QuaternionFromAxisAngle(2372,67437
+RMAPI void QuaternionToAxisAngle(2416,68596
+RMAPI Quaternion QuaternionFromEuler(2454,69550
+RMAPI Vector3 QuaternionToEuler(2475,70145
+RMAPI Quaternion QuaternionTransform(2499,70766
+RMAPI int QuaternionEquals(2512,71212
+    #define EPSILON 2515,71291
+RMAPI void MatrixDecompose(2531,72231
+static constexpr Vector2 Vector2Zeros 2597,73972
+static constexpr Vector2 Vector2Ones 2598,74022
+static constexpr Vector2 Vector2UnitX 2599,74071
+static constexpr Vector2 Vector2UnitY 2600,74121
+inline Vector2 operator 2624,74636
+inline const Vector2& operator 2629,74741
+inline Vector2 operator 2635,74863
+inline const Vector2& operator 2640,74973
+inline Vector2 operator 2646,75100
+inline bool operator 2679,75804
+static constexpr Vector3 Vector3Zeros 2690,76101
+static constexpr Vector3 Vector3Ones 2691,76154
+static constexpr Vector3 Vector3UnitX 2692,76206
+static constexpr Vector3 Vector3UnitY 2693,76259
+static constexpr Vector3 Vector3UnitZ 2694,76312
+inline Vector3 operator 2718,76830
+inline const Vector3& operator 2723,76935
+inline Vector3 operator 2729,77057
+inline const Vector3& operator 2734,77167
+inline Vector3 operator 2740,77294
+inline bool operator 2773,77998
+static constexpr Vector4 Vector4Zeros 2784,78354
+static constexpr Vector4 Vector4Ones 2785,78410
+static constexpr Vector4 Vector4UnitX 2786,78465
+static constexpr Vector4 Vector4UnitY 2787,78521
+static constexpr Vector4 Vector4UnitZ 2788,78577
+static constexpr Vector4 Vector4UnitW 2789,78633
+inline Vector4 operator 2813,79154
+inline const Vector4& operator 2818,79259
+inline Vector4 operator 2824,79381
+inline const Vector4& operator 2829,79491
+inline bool operator 2857,80085
+static constexpr Quaternion QuaternionZeros 2868,80503
+static constexpr Quaternion QuaternionOnes 2869,80565
+static constexpr Quaternion QuaternionUnitX 2870,80626
+inline Quaternion operator 2894,81201
+inline const Quaternion& operator 2899,81320
+inline Matrix operator 2928,81924
+inline const Matrix& operator 2933,82030
+
+rcamera.h,2350
+#define RCAMERA_H43,2019
+#define __declspec(55,2519
+#define RLAPI 57,2567
+#define RLAPI 59,2705
+    #define RLAPI 64,2835
+    #define CAMERA_CULL_DISTANCE_NEAR 68,2965
+    #define CAMERA_CULL_DISTANCE_FAR 69,3013
+    #define CAMERA_CULL_DISTANCE_NEAR 71,3066
+    #define CAMERA_CULL_DISTANCE_FAR 72,3128
+    typedef struct Vector2 81,3518
+        float x;82,3547
+        float y;83,3601
+    } Vector2;84,3655
+    typedef struct Vector3 87,3700
+        float x;88,3729
+        float y;89,3783
+        float z;90,3837
+    } Vector3;91,3891
+    typedef struct Matrix 94,3979
+        float m0,95,4007
+        float m0, m4,95,4007
+        float m0, m4, m8,95,4007
+        float m0, m4, m8, m12;95,4007
+        float m1,96,4074
+        float m1, m5,96,4074
+        float m1, m5, m9,96,4074
+        float m1, m5, m9, m13;96,4074
+        float m2,97,4142
+        float m2, m6,97,4142
+        float m2, m6, m10,97,4142
+        float m2, m6, m10, m14;97,4142
+        float m3,98,4209
+        float m3, m7,98,4209
+        float m3, m7, m11,98,4209
+        float m3, m7, m11, m15;98,4209
+    } Matrix;99,4277
+    typedef struct Camera3D 102,4362
+        Vector3 position;103,4392
+        Vector3 target;104,4443
+        Vector3 up;105,4504
+        float fovy;106,4581
+        int projection;107,4719
+    } Camera3D;108,4820
+    typedef Camera3D Camera;110,4837
+        CAMERA_PERSPECTIVE 114,4960
+        CAMERA_ORTHOGRAPHIC 115,5018
+    } CameraProjection;116,5077
+        CAMERA_CUSTOM 120,5148
+        CAMERA_FREE,121,5247
+        CAMERA_ORBITAL,122,5299
+        CAMERA_FIRST_PERSON,123,5380
+        CAMERA_THIRD_PERSON 124,5435
+    } CameraMode;125,5490
+#define CAMERA_MOVE_SPEED 198,8289
+#define CAMERA_ROTATION_SPEED 199,8376
+#define CAMERA_PAN_SPEED 200,8438
+#define CAMERA_MOUSE_MOVE_SENSITIVITY 203,8537
+#define CAMERA_ORBITAL_SPEED 206,8648
+Vector3 GetCameraForward(227,9628
+Vector3 GetCameraUp(234,9872
+Vector3 GetCameraRight(240,10003
+void CameraMoveForward(249,10242
+void CameraMoveUp(269,10789
+void CameraMoveRight(282,11146
+void CameraMoveToTarget(302,11703
+void CameraYaw(321,12359
+void CameraPitch(349,13396
+void CameraRoll(401,15103
+Matrix GetCameraViewMatrix(411,15375
+Matrix GetCameraProjectionMatrix(417,15534
+void UpdateCamera(437,16234
+void UpdateCameraPro(525,20861
+
+rgestures.h,2857
+#define RGESTURES_H44,2047
+    #define PI 47,2079
+    #define MAX_TOUCH_POINTS 54,2342
+    typedef enum bool 65,2910
+    typedef enum bool { false 65,2910
+    typedef enum bool { false = 0, true 65,2910
+    typedef enum bool { false = 0, true = !false } bool;65,2910
+typedef struct Vector2 70,3021
+    float x;71,3046
+    float y;72,3059
+} Vector2;73,3072
+    GESTURE_NONE 80,3221
+    GESTURE_TAP 81,3250
+    GESTURE_DOUBLETAP 82,3279
+    GESTURE_HOLD 83,3308
+    GESTURE_DRAG 84,3337
+    GESTURE_SWIPE_RIGHT 85,3366
+    GESTURE_SWIPE_LEFT 86,3396
+    GESTURE_SWIPE_UP 87,3426
+    GESTURE_SWIPE_DOWN 88,3456
+    GESTURE_PINCH_IN 89,3487
+    GESTURE_PINCH_OUT 90,3518
+} Gesture;91,3548
+    TOUCH_ACTION_UP 95,3582
+    TOUCH_ACTION_DOWN,96,3607
+    TOUCH_ACTION_MOVE,97,3630
+    TOUCH_ACTION_CANCEL98,3653
+} TouchAction;99,3677
+    int touchAction;103,3727
+    int pointCount;104,3748
+    int pointId[pointId105,3768
+    Vector2 position[position106,3803
+} GestureEvent;107,3843
+        #undef _POSIX_C_SOURCE164,6123
+        #define _POSIX_C_SOURCE 165,6154
+#define FORCE_TO_SWIPE 181,6922
+#define MINIMUM_DRAG 182,7019
+#define DRAG_TIMEOUT 183,7133
+#define MINIMUM_PINCH 184,7223
+#define TAP_TIMEOUT 185,7338
+#define PINCH_TIMEOUT 186,7419
+#define DOUBLETAP_RANGE 187,7502
+    unsigned int current;195,7882
+    unsigned int enabledFlags;196,7950
+        int firstId;198,8029
+        int pointCount;199,8103
+        double eventTime;200,8167
+        Vector2 upPosition;201,8244
+        Vector2 downPositionA;202,8305
+        Vector2 downPositionB;203,8374
+        Vector2 downDragPosition;204,8444
+        Vector2 moveDownPositionA;205,8507
+        Vector2 moveDownPositionB;206,8584
+        Vector2 previousPositionA;207,8662
+        Vector2 previousPositionB;208,8755
+        int tapCounter;209,8848
+    } Touch;210,8967
+        bool resetRequired;212,8993
+        double timeDuration;213,9078
+    } Hold;214,9146
+        Vector2 vector;216,9171
+        float angle;217,9265
+        float distance;218,9340
+        float intensity;219,9453
+    } Drag;220,9556
+        double startTime;222,9581
+    } Swipe;223,9669
+        Vector2 vector;225,9695
+        float angle;226,9791
+        float distance;227,9867
+    } Pinch;228,9958
+} GesturesData;229,9971
+static GesturesData GESTURES 234,10189
+void SetGesturesEnabled(252,11027
+bool IsGestureDetected(258,11152
+void ProcessGestureEvent(265,11357
+void UpdateGestures(412,18353
+int GetGestureDetected(431,19015
+float GetGestureHoldDuration(438,19180
+Vector2 GetGestureDragVector(450,19484
+float GetGestureDragAngle(459,19720
+Vector2 GetGesturePinchVector(467,19905
+float GetGesturePinchAngle(476,20166
+static float rgVector2Angle(487,20573
+static float rgVector2Distance(497,20792
+static double rgGetCurrentTime(510,21026
+
+rlgl.h,25042
+#define RLGL_H111,7309
+#define RLGL_VERSION 113,7325
+    #define RLAPI 119,7676
+    #define RLAPI 121,7820
+    #define RLAPI 123,7999
+    #define RLAPI 128,8160
+    #define TRACELOG(133,8302
+    #define TRACELOGD(134,8343
+    #define RL_MALLOC(139,8438
+    #define RL_CALLOC(142,8504
+    #define RL_REALLOC(145,8573
+    #define RL_FREE(148,8640
+        #define GRAPHICS_API_OPENGL_33158,8994
+        #undef GRAPHICS_API_OPENGL_21164,9182
+        #undef GRAPHICS_API_OPENGL_33167,9271
+        #undef GRAPHICS_API_OPENGL_43170,9360
+        #undef GRAPHICS_API_OPENGL_ES2173,9450
+    #define GRAPHICS_API_OPENGL_33180,9657
+    #define GRAPHICS_API_OPENGL_33185,9785
+    #define GRAPHICS_API_OPENGL_ES2190,9926
+#define RLGL_RENDER_TEXTURES_HINT195,10087
+        #define RL_DEFAULT_BATCH_BUFFER_ELEMENTS 206,10615
+        #define RL_DEFAULT_BATCH_BUFFER_ELEMENTS 212,10917
+    #define RL_DEFAULT_BATCH_BUFFERS 216,11023
+    #define RL_DEFAULT_BATCH_DRAWCALLS 219,11178
+    #define RL_DEFAULT_BATCH_MAX_TEXTURE_UNITS 222,11360
+    #define RL_MAX_MATRIX_STACK_SIZE 227,11587
+    #define RL_MAX_SHADER_LOCATIONS 232,11736
+    #define RL_CULL_DISTANCE_NEAR 237,11911
+    #define RL_CULL_DISTANCE_FAR 240,12037
+#define RL_TEXTURE_WRAP_S 244,12187
+#define RL_TEXTURE_WRAP_T 245,12268
+#define RL_TEXTURE_MAG_FILTER 246,12349
+#define RL_TEXTURE_MIN_FILTER 247,12434
+#define RL_TEXTURE_FILTER_NEAREST 249,12520
+#define RL_TEXTURE_FILTER_LINEAR 250,12594
+#define RL_TEXTURE_FILTER_MIP_NEAREST 251,12667
+#define RL_TEXTURE_FILTER_NEAREST_MIP_LINEAR 252,12756
+#define RL_TEXTURE_FILTER_LINEAR_MIP_NEAREST 253,12844
+#define RL_TEXTURE_FILTER_MIP_LINEAR 254,12932
+#define RL_TEXTURE_FILTER_ANISOTROPIC 255,13019
+#define RL_TEXTURE_MIPMAP_BIAS_RATIO 256,13121
+#define RL_TEXTURE_WRAP_REPEAT 258,13243
+#define RL_TEXTURE_WRAP_CLAMP 259,13316
+#define RL_TEXTURE_WRAP_MIRROR_REPEAT 260,13396
+#define RL_TEXTURE_WRAP_MIRROR_CLAMP 261,13478
+#define RL_MODELVIEW 264,13601
+#define RL_PROJECTION 265,13677
+#define RL_TEXTURE 266,13754
+#define RL_LINES 269,13862
+#define RL_TRIANGLES 270,13934
+#define RL_QUADS 271,14010
+#define RL_UNSIGNED_BYTE 274,14111
+#define RL_FLOAT 275,14191
+#define RL_STREAM_DRAW 278,14288
+#define RL_STREAM_READ 279,14366
+#define RL_STREAM_COPY 280,14444
+#define RL_STATIC_DRAW 281,14522
+#define RL_STATIC_READ 282,14600
+#define RL_STATIC_COPY 283,14678
+#define RL_DYNAMIC_DRAW 284,14756
+#define RL_DYNAMIC_READ 285,14835
+#define RL_DYNAMIC_COPY 286,14914
+#define RL_FRAGMENT_SHADER 289,15012
+#define RL_VERTEX_SHADER 290,15094
+#define RL_COMPUTE_SHADER 291,15174
+#define RL_ZERO 294,15279
+#define RL_ONE 295,15350
+#define RL_SRC_COLOR 296,15420
+#define RL_ONE_MINUS_SRC_COLOR 297,15496
+#define RL_SRC_ALPHA 298,15582
+#define RL_ONE_MINUS_SRC_ALPHA 299,15658
+#define RL_DST_ALPHA 300,15744
+#define RL_ONE_MINUS_DST_ALPHA 301,15820
+#define RL_DST_COLOR 302,15906
+#define RL_ONE_MINUS_DST_COLOR 303,15982
+#define RL_SRC_ALPHA_SATURATE 304,16068
+#define RL_CONSTANT_COLOR 305,16153
+#define RL_ONE_MINUS_CONSTANT_COLOR 306,16234
+#define RL_CONSTANT_ALPHA 307,16325
+#define RL_ONE_MINUS_CONSTANT_ALPHA 308,16406
+#define RL_FUNC_ADD 311,16533
+#define RL_MIN 312,16608
+#define RL_MAX 313,16678
+#define RL_FUNC_SUBTRACT 314,16748
+#define RL_FUNC_REVERSE_SUBTRACT 315,16828
+#define RL_BLEND_EQUATION 316,16916
+#define RL_BLEND_EQUATION_RGB 317,16997
+#define RL_BLEND_EQUATION_ALPHA 318,17112
+#define RL_BLEND_DST_RGB 319,17199
+#define RL_BLEND_SRC_RGB 320,17279
+#define RL_BLEND_DST_ALPHA 321,17359
+#define RL_BLEND_SRC_ALPHA 322,17441
+#define RL_BLEND_COLOR 323,17523
+#define RL_READ_FRAMEBUFFER 325,17602
+#define RL_DRAW_FRAMEBUFFER 326,17685
+    #define RL_DEFAULT_SHADER_ATTRIB_LOCATION_POSITION 330,17865
+    #define RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD 333,17983
+    #define RL_DEFAULT_SHADER_ATTRIB_LOCATION_NORMAL 336,18099
+    #define RL_DEFAULT_SHADER_ATTRIB_LOCATION_COLOR 339,18214
+#define RL_DEFAULT_SHADER_ATTRIB_LOCATION_TANGENT 342,18335
+    #define RL_DEFAULT_SHADER_ATTRIB_LOCATION_TEXCOORD2 345,18454
+    #define RL_DEFAULT_SHADER_ATTRIB_LOCATION_INDICES 348,18571
+    #define RL_DEFAULT_SHADER_ATTRIB_LOCATION_BONEIDS 352,18724
+    #define RL_DEFAULT_SHADER_ATTRIB_LOCATION_BONEWEIGHTS 355,18845
+typedef enum bool 366,19340
+typedef enum bool { false 366,19340
+typedef enum bool { false = 0, true 366,19340
+typedef enum bool { false = 0, true = !false } bool;366,19340
+typedef struct Matrix 371,19498
+    float m0,372,19522
+    float m0, m4,372,19522
+    float m0, m4, m8,372,19522
+    float m0, m4, m8, m12;372,19522
+    float m1,373,19589
+    float m1, m5,373,19589
+    float m1, m5, m9,373,19589
+    float m1, m5, m9, m13;373,19589
+    float m2,374,19657
+    float m2, m6,374,19657
+    float m2, m6, m10,374,19657
+    float m2, m6, m10, m14;374,19657
+    float m3,375,19724
+    float m3, m7,375,19724
+    float m3, m7, m11,375,19724
+    float m3, m7, m11, m15;375,19724
+} Matrix;376,19792
+#define RL_MATRIX_TYPE377,19802
+typedef struct rlVertexBuffer 381,19908
+    int elementCount;382,19940
+    float *vertices;vertices384,20017
+    float *texcoords;texcoords385,20122
+    float *normals;normals386,20237
+    unsigned char *colors;colors387,20340
+    unsigned int *indices;indices389,20515
+    unsigned short *indices;indices392,20666
+    unsigned int vaoId;394,20780
+    unsigned int vboId[vboId395,20845
+} rlVertexBuffer;396,20937
+typedef struct rlDrawCall 402,21228
+    int mode;403,21256
+    int vertexCount;404,21329
+    int vertexAlignment;405,21393
+    unsigned int textureId;408,21712
+} rlDrawCall;412,22028
+typedef struct rlRenderBatch 415,22065
+    int bufferCount;416,22096
+    int currentBuffer;417,22182
+    rlVertexBuffer *vertexBuffer;vertexBuffer418,22268
+    rlDrawCall *draws;draws420,22340
+    int drawCounter;421,22414
+    float currentDepth;422,22468
+} rlRenderBatch;423,22537
+    RL_OPENGL_11 427,22588
+    RL_OPENGL_21,428,22634
+    RL_OPENGL_33,429,22691
+    RL_OPENGL_43,430,22748
+    RL_OPENGL_ES_20,431,22811
+    RL_OPENGL_ES_30 432,22871
+} rlGlVersion;433,22934
+    RL_LOG_ALL 438,23021
+    RL_LOG_TRACE,439,23073
+    RL_LOG_DEBUG,440,23154
+    RL_LOG_INFO,441,23273
+    RL_LOG_WARNING,442,23354
+    RL_LOG_ERROR,443,23435
+    RL_LOG_FATAL,444,23516
+    RL_LOG_NONE 445,23608
+} rlTraceLogLevel;446,23659
+    RL_PIXELFORMAT_UNCOMPRESSED_GRAYSCALE 451,23762
+    RL_PIXELFORMAT_UNCOMPRESSED_GRAY_ALPHA,452,23843
+    RL_PIXELFORMAT_UNCOMPRESSED_R5G6B5,453,23918
+    RL_PIXELFORMAT_UNCOMPRESSED_R8G8B8,454,23979
+    RL_PIXELFORMAT_UNCOMPRESSED_R5G5B5A1,455,24040
+    RL_PIXELFORMAT_UNCOMPRESSED_R4G4B4A4,456,24115
+    RL_PIXELFORMAT_UNCOMPRESSED_R8G8B8A8,457,24190
+    RL_PIXELFORMAT_UNCOMPRESSED_R32,458,24251
+    RL_PIXELFORMAT_UNCOMPRESSED_R32G32B32,459,24332
+    RL_PIXELFORMAT_UNCOMPRESSED_R32G32B32A32,460,24416
+    RL_PIXELFORMAT_UNCOMPRESSED_R16,461,24500
+    RL_PIXELFORMAT_UNCOMPRESSED_R16G16B16,462,24586
+    RL_PIXELFORMAT_UNCOMPRESSED_R16G16B16A16,463,24675
+    RL_PIXELFORMAT_COMPRESSED_DXT1_RGB,464,24764
+    RL_PIXELFORMAT_COMPRESSED_DXT1_RGBA,465,24835
+    RL_PIXELFORMAT_COMPRESSED_DXT3_RGBA,466,24909
+    RL_PIXELFORMAT_COMPRESSED_DXT5_RGBA,467,24969
+    RL_PIXELFORMAT_COMPRESSED_ETC1_RGB,468,25029
+    RL_PIXELFORMAT_COMPRESSED_ETC2_RGB,469,25089
+    RL_PIXELFORMAT_COMPRESSED_ETC2_EAC_RGBA,470,25149
+    RL_PIXELFORMAT_COMPRESSED_PVRT_RGB,471,25209
+    RL_PIXELFORMAT_COMPRESSED_PVRT_RGBA,472,25269
+    RL_PIXELFORMAT_COMPRESSED_ASTC_4x4_RGBA,473,25329
+    RL_PIXELFORMAT_COMPRESSED_ASTC_8x8_RGBA 474,25389
+} rlPixelFormat;475,25449
+    RL_TEXTURE_FILTER_POINT 481,25656
+    RL_TEXTURE_FILTER_BILINEAR,482,25735
+    RL_TEXTURE_FILTER_TRILINEAR,483,25795
+    RL_TEXTURE_FILTER_ANISOTROPIC_4X,484,25880
+    RL_TEXTURE_FILTER_ANISOTROPIC_8X,485,25948
+    RL_TEXTURE_FILTER_ANISOTROPIC_16X,486,26016
+} rlTextureFilter;487,26085
+    RL_BLEND_ALPHA 491,26158
+    RL_BLEND_ADDITIVE,492,26244
+    RL_BLEND_MULTIPLIED,493,26316
+    RL_BLEND_ADD_COLORS,494,26393
+    RL_BLEND_SUBTRACT_COLORS,495,26479
+    RL_BLEND_ALPHA_PREMULTIPLY,496,26570
+    RL_BLEND_CUSTOM,497,26660
+    RL_BLEND_CUSTOM_SEPARATE 498,26773
+} rlBlendMode;499,26894
+    RL_SHADER_LOC_VERTEX_POSITION 503,26955
+    RL_SHADER_LOC_VERTEX_TEXCOORD01,504,27042
+    RL_SHADER_LOC_VERTEX_TEXCOORD02,505,27131
+    RL_SHADER_LOC_VERTEX_NORMAL,506,27220
+    RL_SHADER_LOC_VERTEX_TANGENT,507,27305
+    RL_SHADER_LOC_VERTEX_COLOR,508,27391
+    RL_SHADER_LOC_MATRIX_MVP,509,27475
+    RL_SHADER_LOC_MATRIX_VIEW,510,27573
+    RL_SHADER_LOC_MATRIX_PROJECTION,511,27673
+    RL_SHADER_LOC_MATRIX_MODEL,512,27760
+    RL_SHADER_LOC_MATRIX_NORMAL,513,27854
+    RL_SHADER_LOC_VECTOR_VIEW,514,27937
+    RL_SHADER_LOC_COLOR_DIFFUSE,515,28018
+    RL_SHADER_LOC_COLOR_SPECULAR,516,28108
+    RL_SHADER_LOC_COLOR_AMBIENT,517,28199
+    RL_SHADER_LOC_MAP_ALBEDO,518,28289
+    RL_SHADER_LOC_MAP_METALNESS,519,28412
+    RL_SHADER_LOC_MAP_NORMAL,520,28539
+    RL_SHADER_LOC_MAP_ROUGHNESS,521,28625
+    RL_SHADER_LOC_MAP_OCCLUSION,522,28714
+    RL_SHADER_LOC_MAP_EMISSION,523,28803
+    RL_SHADER_LOC_MAP_HEIGHT,524,28891
+    RL_SHADER_LOC_MAP_CUBEMAP,525,28977
+    RL_SHADER_LOC_MAP_IRRADIANCE,526,29066
+    RL_SHADER_LOC_MAP_PREFILTER,527,29158
+    RL_SHADER_LOC_MAP_BRDF 528,29249
+} rlShaderLocationIndex;529,29333
+#define RL_SHADER_LOC_MAP_DIFFUSE 531,29359
+#define RL_SHADER_LOC_MAP_SPECULAR 532,29424
+    RL_SHADER_UNIFORM_FLOAT 536,29536
+    RL_SHADER_UNIFORM_VEC2,537,29606
+    RL_SHADER_UNIFORM_VEC3,538,29685
+    RL_SHADER_UNIFORM_VEC4,539,29764
+    RL_SHADER_UNIFORM_INT,540,29843
+    RL_SHADER_UNIFORM_IVEC2,541,29911
+    RL_SHADER_UNIFORM_IVEC3,542,29989
+    RL_SHADER_UNIFORM_IVEC4,543,30067
+    RL_SHADER_UNIFORM_UINT,544,30145
+    RL_SHADER_UNIFORM_UIVEC2,545,30222
+    RL_SHADER_UNIFORM_UIVEC3,546,30310
+    RL_SHADER_UNIFORM_UIVEC4,547,30398
+    RL_SHADER_UNIFORM_SAMPLER2D 548,30486
+} rlShaderUniformDataType;549,30560
+    RL_SHADER_ATTRIB_FLOAT 553,30634
+    RL_SHADER_ATTRIB_VEC2,554,30706
+    RL_SHADER_ATTRIB_VEC3,555,30787
+    RL_SHADER_ATTRIB_VEC4 556,30868
+} rlShaderAttributeDataType;557,30949
+    RL_ATTACHMENT_COLOR_CHANNEL0 562,31096
+    RL_ATTACHMENT_COLOR_CHANNEL1 563,31180
+    RL_ATTACHMENT_COLOR_CHANNEL2 564,31264
+    RL_ATTACHMENT_COLOR_CHANNEL3 565,31348
+    RL_ATTACHMENT_COLOR_CHANNEL4 566,31432
+    RL_ATTACHMENT_COLOR_CHANNEL5 567,31516
+    RL_ATTACHMENT_COLOR_CHANNEL6 568,31600
+    RL_ATTACHMENT_COLOR_CHANNEL7 569,31684
+    RL_ATTACHMENT_DEPTH 570,31768
+    RL_ATTACHMENT_STENCIL 571,31850
+} rlFramebufferAttachType;572,31934
+    RL_ATTACHMENT_CUBEMAP_POSITIVE_X 576,32016
+    RL_ATTACHMENT_CUBEMAP_NEGATIVE_X 577,32117
+    RL_ATTACHMENT_CUBEMAP_POSITIVE_Y 578,32218
+    RL_ATTACHMENT_CUBEMAP_NEGATIVE_Y 579,32319
+    RL_ATTACHMENT_CUBEMAP_POSITIVE_Z 580,32420
+    RL_ATTACHMENT_CUBEMAP_NEGATIVE_Z 581,32521
+    RL_ATTACHMENT_TEXTURE2D 582,32622
+    RL_ATTACHMENT_RENDERBUFFER 583,32716
+} rlFramebufferAttachTextureType;584,32813
+    RL_CULL_FACE_FRONT 588,32884
+    RL_CULL_FACE_BACK589,32912
+} rlCullMode;590,32934
+    #define GLAD_API_CALL_EXPORT827,52013
+    #define GLAD_API_CALL_EXPORT_BUILD828,52046
+                #define APIENTRY 839,52441
+                #define APIENTRY841,52502
+            #define WINGDIAPI 846,52689
+    #define GLAD_MALLOC 854,52874
+    #define GLAD_FREE 855,52908
+    #define GLAD_GL_IMPLEMENTATION857,52939
+    #define GL_GLEXT_PROTOTYPES863,53184
+        #define GLAD_GLES2_IMPLEMENTATION869,53546
+        #define GL_GLEXT_PROTOTYPES872,53639
+    typedef void (GL_APIENTRYP PFNGLDRAWARRAYSINSTANCEDEXTPROC)881,54113
+    typedef void (GL_APIENTRYP PFNGLDRAWELEMENTSINSTANCEDEXTPROC)882,54239
+    typedef void (GL_APIENTRYP PFNGLVERTEXATTRIBDIVISOREXTPROC)883,54388
+    #define PI 895,54998
+    #define DEG2RAD 898,55060
+    #define RAD2DEG 901,55115
+    #define GL_SHADING_LANGUAGE_VERSION 905,55191
+    #define GL_COMPRESSED_RGB_S3TC_DXT1_EXT 909,55294
+    #define GL_COMPRESSED_RGBA_S3TC_DXT1_EXT 912,55397
+    #define GL_COMPRESSED_RGBA_S3TC_DXT3_EXT 915,55500
+    #define GL_COMPRESSED_RGBA_S3TC_DXT5_EXT 918,55603
+    #define GL_ETC1_RGB8_OES 921,55690
+    #define GL_COMPRESSED_RGB8_ETC2 924,55784
+    #define GL_COMPRESSED_RGBA8_ETC2_EAC 927,55883
+    #define GL_COMPRESSED_RGB_PVRTC_4BPPV1_IMG 930,55988
+    #define GL_COMPRESSED_RGBA_PVRTC_4BPPV1_IMG 933,56094
+    #define GL_COMPRESSED_RGBA_ASTC_4x4_KHR 936,56196
+    #define GL_COMPRESSED_RGBA_ASTC_8x8_KHR 939,56298
+    #define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT 943,56403
+    #define GL_TEXTURE_MAX_ANISOTROPY_EXT 946,56503
+    #define GL_PROGRAM_POINT_SIZE 950,56596
+    #define GL_LINE_WIDTH 954,56681
+    #define GL_UNSIGNED_SHORT_5_6_5 958,56780
+    #define GL_UNSIGNED_SHORT_5_5_5_1 959,56835
+    #define GL_UNSIGNED_SHORT_4_4_4_4 960,56890
+    #define GL_LUMINANCE 964,56989
+    #define GL_LUMINANCE_ALPHA 965,57044
+    #define glClearDepth 969,57144
+        #define GL_READ_FRAMEBUFFER 971,57241
+        #define GL_DRAW_FRAMEBUFFER 972,57300
+    #define RL_DEFAULT_SHADER_ATTRIB_NAME_POSITION 978,57489
+    #define RL_DEFAULT_SHADER_ATTRIB_NAME_TEXCOORD 981,57697
+    #define RL_DEFAULT_SHADER_ATTRIB_NAME_NORMAL 984,57903
+    #define RL_DEFAULT_SHADER_ATTRIB_NAME_COLOR 987,58106
+    #define RL_DEFAULT_SHADER_ATTRIB_NAME_TANGENT 990,58310
+    #define RL_DEFAULT_SHADER_ATTRIB_NAME_TEXCOORD2 993,58518
+    #define RL_DEFAULT_SHADER_ATTRIB_NAME_BONEIDS 996,58726
+    #define RL_DEFAULT_SHADER_ATTRIB_NAME_BONEWEIGHTS 999,58936
+    #define RL_DEFAULT_SHADER_UNIFORM_NAME_MVP 1003,59144
+    #define RL_DEFAULT_SHADER_UNIFORM_NAME_VIEW 1006,59302
+    #define RL_DEFAULT_SHADER_UNIFORM_NAME_PROJECTION 1009,59449
+    #define RL_DEFAULT_SHADER_UNIFORM_NAME_MODEL 1012,59597
+    #define RL_DEFAULT_SHADER_UNIFORM_NAME_NORMAL 1015,59741
+    #define RL_DEFAULT_SHADER_UNIFORM_NAME_COLOR 1018,59919
+    #define RL_DEFAULT_SHADER_UNIFORM_NAME_BONE_MATRICES 1021,60118
+    #define RL_DEFAULT_SHADER_SAMPLER2D_NAME_TEXTURE0 1024,60267
+    #define RL_DEFAULT_SHADER_SAMPLER2D_NAME_TEXTURE1 1027,60435
+    #define RL_DEFAULT_SHADER_SAMPLER2D_NAME_TEXTURE2 1030,60603
+typedef struct rlglData 1037,60999
+    rlRenderBatch *currentBatch;currentBatch1038,61025
+    rlRenderBatch defaultBatch;1039,61093
+        int vertexCounter;1042,61184
+        float texcoordx,1043,61306
+        float texcoordx, texcoordy;1043,61306
+        float normalx,1044,61410
+        float normalx, normaly,1044,61410
+        float normalx, normaly, normalz;1044,61410
+        unsigned char colorr,1045,61502
+        unsigned char colorr, colorg,1045,61502
+        unsigned char colorr, colorg, colorb,1045,61502
+        unsigned char colorr, colorg, colorb, colora;1045,61502
+        int currentMatrixMode;1047,61606
+        Matrix *currentMatrix;currentMatrix1048,61673
+        Matrix modelview;1049,61743
+        Matrix projection;1050,61815
+        Matrix transform;1051,61888
+        bool transformRequired;1052,61999
+        Matrix stack[stack1053,62125
+        int stackCounter;1054,62201
+        unsigned int defaultTextureId;1056,62270
+        unsigned int activeTextureId[activeTextureId1057,62382
+        unsigned int defaultVShaderId;1058,62534
+        unsigned int defaultFShaderId;1059,62639
+        unsigned int defaultShaderId;1060,62746
+        int *defaultShaderLocs;defaultShaderLocs1061,62862
+        unsigned int currentShaderId;1062,62966
+        int *currentShaderLocs;currentShaderLocs1063,63085
+        bool stereoRender;1065,63222
+        Matrix projectionStereo[projectionStereo1066,63291
+        Matrix viewOffsetStereo[viewOffsetStereo1067,63383
+        int currentBlendMode;1070,63507
+        int glBlendSrcFactor;1071,63575
+        int glBlendDstFactor;1072,63645
+        int glBlendEquation;1073,63720
+        int glBlendSrcFactorRGB;1074,63785
+        int glBlendDestFactorRGB;1075,63859
+        int glBlendSrcFactorAlpha;1076,63938
+        int glBlendDestFactorAlpha;1077,64014
+        int glBlendEquationRGB;1078,64095
+        int glBlendEquationAlpha;1079,64168
+        bool glCustomBlendModeModified;1080,64243
+        int framebufferWidth;1082,64347
+        int framebufferHeight;1083,64420
+    } State;1085,64495
+        bool vao;1087,64550
+        bool instancing;1088,64683
+        bool texNPOT;1089,64828
+        bool texDepth;1090,64957
+        bool texDepthWebGL;1091,65074
+        bool texFloat32;1092,65186
+        bool texFloat16;1093,65300
+        bool texCompDXT;1094,65424
+        bool texCompETC1;1095,65612
+        bool texCompETC2;1096,65764
+        bool texCompPVRT;1097,65875
+        bool texCompASTC;1098,65989
+        bool texMirrorClamp;1099,66144
+        bool texAnisoFilter;1100,66254
+        bool computeShader;1101,66375
+        bool ssbo;1102,66470
+        float maxAnisotropyLevel;1104,66593
+        int maxDepthBits;1105,66693
+    } ExtSupported;1107,66774
+} rlglData;1108,66828
+typedef void *(*rlglLoadProc)rlglLoadProc1110,66841
+static double rlCullDistanceNear 1117,67226
+static double rlCullDistanceFar 1118,67284
+static rlglData RLGL 1121,67413
+static PFNGLGENVERTEXARRAYSOESPROC glGenVertexArrays 1126,67642
+static PFNGLBINDVERTEXARRAYOESPROC glBindVertexArray 1127,67703
+static PFNGLDELETEVERTEXARRAYSOESPROC glDeleteVertexArrays 1128,67764
+static PFNGLDRAWARRAYSINSTANCEDEXTPROC glDrawArraysInstanced 1131,67908
+static PFNGLDRAWELEMENTSINSTANCEDEXTPROC glDrawElementsInstanced 1132,67977
+static PFNGLVERTEXATTRIBDIVISOREXTPROC glVertexAttribDivisor 1133,68050
+typedef struct rl_float16 1150,68949
+    float v[v1151,68977
+} rl_float16;1152,68994
+#define rlMatrixToFloat(1154,69102
+void rlMatrixMode(1167,69879
+void rlFrustum(1178,70150
+void rlOrtho(1183,70305
+void rlPushMatrix(1188,70456
+void rlPopMatrix(1189,70500
+void rlLoadIdentity(1190,70542
+void rlTranslatef(1191,70590
+void rlRotatef(1192,70662
+void rlScalef(1193,70748
+void rlMultMatrixf(1194,70812
+void rlMatrixMode(1198,71001
+void rlPushMatrix(1208,71344
+void rlPopMatrix(1223,71846
+void rlLoadIdentity(1240,72317
+void rlTranslatef(1246,72455
+void rlRotatef(1261,72912
+void rlScalef(1305,74206
+void rlMultMatrixf(1319,74597
+void rlFrustum(1331,75064
+void rlOrtho(1363,76060
+void rlViewport(1396,77176
+void rlSetClipPlanes(1402,77300
+double rlGetCullDistanceNear(1409,77463
+double rlGetCullDistanceFar(1415,77565
+void rlBegin(1426,77980
+void rlEnd(1437,78217
+void rlVertex2i(1438,78247
+void rlVertex2f(1439,78299
+void rlVertex3f(1440,78355
+void rlTexCoord2f(1441,78423
+void rlNormal3f(1442,78483
+void rlColor4ub(1443,78551
+void rlColor3f(1444,78663
+void rlColor4f(1445,78729
+void rlBegin(1449,78938
+void rlEnd(1482,81345
+void rlVertex3f(1492,81761
+void rlVertex2f(1556,85564
+void rlVertex2i(1562,85690
+void rlTexCoord2f(1569,85891
+void rlNormal3f(1577,86066
+void rlColor4ub(1602,86904
+void rlColor4f(1611,87130
+void rlColor3f(1617,87327
+void rlSetTexture(1629,87767
+void rlActiveTextureSlot(1680,90530
+void rlEnableTexture(1688,90708
+void rlDisableTexture(1697,90880
+void rlEnableTextureCubemap(1706,91049
+void rlDisableTextureCubemap(1714,91249
+void rlTextureParameters(1722,91461
+void rlCubemapParameters(1770,93328
+void rlEnableShader(1814,95136
+void rlDisableShader(1822,95307
+void rlEnableFramebuffer(1830,95478
+unsigned int rlGetActiveFramebuffer(1838,95729
+void rlDisableFramebuffer(1848,96022
+void rlBlitFramebuffer(1856,96267
+void rlBindFramebuffer(1864,96674
+void rlActiveDrawBuffers(1873,97006
+void rlEnableColorBlend(1924,98749
+void rlDisableColorBlend(1927,98830
+void rlEnableDepthTest(1930,98908
+void rlDisableDepthTest(1933,98989
+void rlEnableDepthMask(1936,99072
+void rlDisableDepthMask(1939,99151
+void rlEnableBackfaceCulling(1942,99236
+void rlDisableBackfaceCulling(1945,99328
+void rlColorMask(1948,99440
+void rlSetCullFace(1951,99544
+void rlEnableScissorTest(1962,99777
+void rlDisableScissorTest(1965,99864
+void rlScissor(1968,99945
+void rlEnableWireMode(1971,100054
+void rlEnablePointMode(1980,100289
+void rlDisableWireMode(1990,100563
+void rlSetLineWidth(1999,100808
+float rlGetLineWidth(2002,100896
+void rlEnableSmoothLines(2010,101031
+void rlDisableSmoothLines(2018,101200
+void rlEnableStereoRender(2026,101373
+void rlDisableStereoRender(2034,101555
+bool rlIsStereoRenderEnabled(2042,101748
+void rlClearColor(2052,101962
+void rlClearScreenBuffers(2064,102302
+void rlCheckErrors(2071,102613
+void rlSetBlendMode(2095,103732
+void rlSetBlendFactors(2133,105750
+void rlSetBlendFactorsSeparate(2150,106358
+static void GLAPIENTRY rlDebugMessageCallback(2176,107584
+void rlglInit(2237,110861
+void rlglClose(2328,115708
+void rlLoadExtensions(2342,116194
+        #define GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT 2576,129152
+int rlGetVersion(2632,132639
+void rlSetFramebufferWidth(2655,133177
+void rlSetFramebufferHeight(2663,133374
+int rlGetFramebufferWidth(2671,133574
+int rlGetFramebufferHeight(2681,133802
+unsigned int rlGetTextureIdDefault(2692,134111
+unsigned int rlGetShaderIdDefault(2702,134339
+int *rlGetShaderLocsDefault(rlGetShaderLocsDefault2712,134567
+rlRenderBatch rlLoadRenderBatch(2724,134912
+void rlUnloadRenderBatch(2857,141990
+void rlDrawRenderBatch(2904,143803
+void rlSetRenderBatchActive(3129,156175
+void rlDrawRenderBatchActive(3140,156492
+bool rlCheckRenderBatchLimit(3149,156814
+unsigned int rlLoadTexture(3177,157964
+unsigned int rlLoadTextureDepth(3331,164657
+unsigned int rlLoadTextureCubemap(3389,167350
+void rlUpdateTexture(3485,171621
+void rlGetGlTextureFormats(3500,172289
+void rlUnloadTexture(3573,181030
+void rlGenTextureMipmaps(3580,181193
+        #define MIN(3596,181877
+        #define MAX(3597,181923
+void *rlReadTexturePixels(rlReadTexturePixels3611,182408
+unsigned char *rlReadScreenPixels(rlReadScreenPixels3675,185404
+unsigned int rlLoadFramebuffer(3707,186754
+void rlFramebufferAttach(3721,187246
+bool rlFramebufferComplete(3762,189276
+void rlUnloadFramebuffer(3795,190541
+unsigned int rlLoadVertexBuffer(3825,192095
+unsigned int rlLoadVertexBufferElement(3839,192494
+void rlEnableVertexBuffer(3853,192906
+void rlDisableVertexBuffer(3861,193103
+void rlEnableVertexBufferElement(3869,193304
+void rlDisableVertexBufferElement(3877,193532
+void rlUpdateVertexBuffer(3886,193795
+void rlUpdateVertexBufferElements(3896,194169
+bool rlEnableVertexArray(3905,194501
+void rlDisableVertexArray(3919,194811
+void rlEnableVertexAttribute(3927,195013
+void rlDisableVertexAttribute(3935,195218
+void rlDrawVertexArray(3943,195412
+void rlDrawVertexArrayElements(3949,195540
+void rlDrawVertexArrayInstanced(3959,195929
+void rlDrawVertexArrayElementsInstanced(3967,196185
+void rlEnableStatePointer(3980,196733
+void rlDisableStatePointer(3995,197438
+unsigned int rlLoadVertexArray(4002,197577
+void rlSetVertexAttribute(4015,197849
+void rlSetVertexAttributeDivisor(4029,198536
+void rlUnloadVertexArray(4037,198765
+void rlUnloadVertexBuffer(4050,199135
+unsigned int rlLoadShaderCode(4062,199597
+unsigned int rlCompileShader(4139,202787
+unsigned int rlLoadShaderProgram(4201,205242
+void rlUnloadShaderProgram(4267,207923
+int rlGetLocationUniform(4277,208203
+int rlGetLocationAttrib(4290,208752
+void rlSetUniform(4303,209294
+void rlSetVertexAttributeDefault(4331,210997
+void rlSetUniformMatrix(4346,211777
+void rlSetUniformMatrices(4360,212199
+void rlSetUniformSampler(4372,212714
+void rlSetShader(4400,213645
+unsigned int rlLoadComputeShaderProgram(4413,213991
+void rlComputeShaderDispatch(4464,215592
+unsigned int rlLoadShaderBuffer(4472,215823
+void rlUnloadShaderBuffer(4490,216505
+void rlUpdateShaderBuffer(4501,216754
+unsigned int rlGetShaderBufferSize(4510,217050
+void rlReadShaderBuffer(4523,217402
+void rlBindShaderBuffer(4532,217683
+void rlCopyShaderBuffer(4540,217876
+void rlBindImageTexture(4550,218272
+Matrix rlGetMatrixModelview(4565,218915
+Matrix rlGetMatrixProjection(4594,219589
+Matrix rlGetMatrixTransform(4623,220163
+Matrix rlGetMatrixProjectionStereo(4637,220799
+Matrix rlGetMatrixViewOffsetStereo(4647,221092
+void rlSetMatrixModelview(4657,221387
+void rlSetMatrixProjection(4665,221615
+void rlSetMatrixProjectionStereo(4673,221838
+void rlSetMatrixViewOffsetStereo(4682,222124
+void rlLoadDrawQuad(4691,222386
+void rlLoadDrawCube(4732,223841
+const char *rlGetPixelFormatName(rlGetPixelFormatName4810,227805
+static void rlLoadShaderDefault(4849,230973
+static void rlUnloadShaderDefault(4980,237563
+static const char *rlGetCompressedFormatName(rlGetCompressedFormatName4998,238180
+static int rlGetPixelDataSize(5076,242975
+static rl_float16 rlMatrixToFloatV(5127,245264
+static Matrix rlMatrixIdentity(5152,245819
+static Matrix rlMatrixMultiply(5166,246127
+static Matrix rlMatrixTranspose(5191,247778
+static Matrix rlMatrixInvert(5216,248297
+
+utils.h,212
+#define UTILS_H28,1215
+    #define TRACELOG(36,1441
+        #define TRACELOGD(39,1544
+        #define TRACELOGD(41,1618
+    #define TRACELOG(44,1674
+    #define TRACELOGD(45,1715
+    #define fopen(52,1980
