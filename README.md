@@ -2,6 +2,10 @@
 
 Conway's Game of Life animation implemented in C, using Raylib for graphics.
 
+
+https://github.com/user-attachments/assets/68142e44-92d2-4631-bcc1-5e1b90f901b2
+
+
 # Compile and Run
 
 `$ make && make run`
