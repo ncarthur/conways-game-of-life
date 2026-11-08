@@ -1,14 +1,14 @@
-* Conway's Game of Life
+# Conway's Game of Life
 
 Conway's Game of Life animation implemented in C, using Raylib for graphics.
 
-* Compile and Run
+# Compile and Run
 
-=$ make && make run=
+`$ make && make run`
 
-To compile Raylib: =$ cd raylib-5.5/src && make=
+To compile Raylib: `$ cd raylib-5.5/src && make`
 
-* TODO [0/6]
+# TODO
 
 - [ ] Decouple the logic of drawing the cells to support any shape.
 - [ ] Implement pausing and resuming the animation.
@@ -18,7 +18,7 @@ To compile Raylib: =$ cd raylib-5.5/src && make=
 - [ ] Implement a zoom in/out feature.
 - [ ] Implement disabling/enabling the grid.
 
-* References
+# References
 
-- [[https://en.wikipedia.org/wiki/Conway's_Game_of_Life][Conway's Game of Life Wikipedia Article]]
-- [[https://www.raylib.com/][Raylib]]
+- [Conway's Game of Life Wikipedia Article](https://en.wikipedia.org/wiki/Conway's_Game_of_Life)
+- [Raylib](https://www.raylib.com/)
