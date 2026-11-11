@@ -3,7 +3,8 @@
 
 #include "raylib.h"
 
-#define TARGET_FPS 10
+#define TARGET_FPS 60
+#define TARGET_DT  0.1f
 
 #define WIDTH  600
 #define HEIGHT 600
@@ -113,15 +114,17 @@ int main(void)
     (*front)[2][1].alive = true;
     (*front)[2][2].alive = true;
 
-    bool hide_grid = false;
+    bool grid_hidden = false;
     bool paused = false;
 
     InitWindow(WIDTH, HEIGHT, "Conway's Game of Life");
     SetTargetFPS(TARGET_FPS);
 
+    float frame_time = 0.0f;
+
     while (!WindowShouldClose()) {
         if (IsKeyPressed(KEY_SPACE)) {
-            hide_grid = !hide_grid;
+            grid_hidden = !grid_hidden;
         }
 
         if (IsKeyPressed(KEY_P)) {
@@ -153,18 +156,22 @@ int main(void)
 
             draw_cells(*front, WIDTH, HEIGHT);
 
-            if (!hide_grid) {
+            if (!grid_hidden) {
                 draw_grid(ROWS, COLS, WIDTH, HEIGHT);
             }
         }
         EndDrawing();
 
         if (!paused) {
-            apply_the_rules_of_life(*front, *back);
+            if ((frame_time += GetFrameTime()) >= TARGET_DT) {
+                apply_the_rules_of_life(*front, *back);
 
-            Cell (*temp)[ROWS][COLS] = front;
-            front = back;
-            back  = temp;
+                Cell (*temp)[ROWS][COLS] = front;
+                front = back;
+                back  = temp;
+
+                frame_time = 0.0f;
+            }
         }
     }
 
