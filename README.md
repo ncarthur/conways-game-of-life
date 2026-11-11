@@ -21,6 +21,7 @@ To compile Raylib: `$ cd raylib-5.5/src && make`
   - Could probably save each frame and send them to `ffmpeg` for this, but Raylib might be able to do this.
 - [ ] Implement a zoom in/out feature.
 - [X] Implement disabling/enabling the grid.
+- [ ] Refactor `draw_grid`.
 
 # References
 
