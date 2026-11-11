@@ -11,9 +11,6 @@
 #define ROWS 15
 #define COLS 15
 
-#define REC_WIDTH  (WIDTH/COLS)
-#define REC_HEIGHT (HEIGHT/ROWS)
-
 #define GRID_THICKNESS 1.0f
 #define GRID_COLOR GRAY
 
@@ -21,33 +18,19 @@
 #define FOREGROUND_COLOR RAYWHITE
 
 typedef struct {
-    Rectangle rect;
     bool alive;
 } Cell;
 
-void init_cells(Cell cells[ROWS][COLS])
-{
-    for (int i = 0; i < ROWS; i++) {
-        for (int j = 0; j < COLS; j++) {
-            cells[i][j] = (Cell) {
-                .rect = (Rectangle) {
-                    .x = j*REC_WIDTH,
-                    .y = i*REC_HEIGHT,
-                    .width  = REC_WIDTH,
-                    .height = REC_HEIGHT,
-                },
-                .alive = false,
-            };
-        }
-    }
-}
-
-void draw_cells(Cell cells[ROWS][COLS])
+void draw_cells(Cell cells[ROWS][COLS], int screen_width, int screen_height)
 {
     for (int i = 0; i < ROWS; ++i) {
         for (int j = 0; j < COLS; j++) {
             if (cells[i][j].alive) {
-                DrawRectangleRec(cells[i][j].rect, FOREGROUND_COLOR);
+                DrawRectangle(j*screen_width/COLS,
+                              i*screen_height/ROWS,
+                              screen_width/COLS,
+                              screen_height/ROWS,
+                              FOREGROUND_COLOR);
             }
         }
     }
@@ -116,65 +99,72 @@ void apply_the_rules_of_life(Cell front[ROWS][COLS], Cell back[ROWS][COLS])
     }
 }
 
-void toggle_cell(Cell (*front)[ROWS][COLS], Vector2 mouse_position)
-{
-    int x_pos = (int)mouse_position.x;
-    int y_pos = (int)mouse_position.y;
-    (*front)[y_pos/REC_HEIGHT][x_pos/REC_WIDTH].alive = !(*front)[y_pos/REC_HEIGHT][x_pos/REC_WIDTH].alive;
-}
-
-Cell buffer_one[ROWS][COLS];
-Cell buffer_two[ROWS][COLS];
-
 int main(void)
 {
-    SetTargetFPS(TARGET_FPS);
-
-    init_cells(buffer_one);
-    init_cells(buffer_two);
-
-    buffer_one[0][1].alive = true;
-    buffer_one[1][2].alive = true;
-    buffer_one[2][0].alive = true;
-    buffer_one[2][1].alive = true;
-    buffer_one[2][2].alive = true;
+    Cell buffer_one[ROWS][COLS] = {0};
+    Cell buffer_two[ROWS][COLS] = {0};
 
     Cell (*front)[ROWS][COLS] = &buffer_one;
     Cell (*back)[ROWS][COLS]  = &buffer_two;
 
+    (*front)[0][1].alive = true;
+    (*front)[1][2].alive = true;
+    (*front)[2][0].alive = true;
+    (*front)[2][1].alive = true;
+    (*front)[2][2].alive = true;
+
     bool hide_grid = false;
-    bool animation_paused = false;
+    bool paused = false;
 
     InitWindow(WIDTH, HEIGHT, "Conway's Game of Life");
+    SetTargetFPS(TARGET_FPS);
+
     while (!WindowShouldClose()) {
         if (IsKeyPressed(KEY_SPACE)) {
             hide_grid = !hide_grid;
         }
 
         if (IsKeyPressed(KEY_P)) {
-            animation_paused = !animation_paused;
-        }
-
-        if (animation_paused && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-            toggle_cell(front, GetMousePosition());
+            paused = !paused;
         }
 
         BeginDrawing();
         {
             ClearBackground(BACKGROUND_COLOR);
-            draw_cells(*front);
+
+            if (paused) {
+                int mouse_x = GetMouseX();
+                int mouse_y = GetMouseY();
+
+                int which_cell_x = mouse_x/(WIDTH/COLS);
+                int which_cell_y = mouse_y/(HEIGHT/ROWS);
+
+                if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+                    (*front)[which_cell_y][which_cell_x].alive =
+                        !(*front)[which_cell_y][which_cell_x].alive;
+                } else {
+                    DrawRectangle(which_cell_x*(WIDTH/COLS),
+                                  which_cell_y*(HEIGHT/ROWS),
+                                  WIDTH/COLS,
+                                  HEIGHT/ROWS,
+                                  GRID_COLOR);
+                }
+            }
+
+            draw_cells(*front, WIDTH, HEIGHT);
+
             if (!hide_grid) {
                 draw_grid(ROWS, COLS, WIDTH, HEIGHT);
             }
         }
         EndDrawing();
 
-        if (!animation_paused) {
+        if (!paused) {
             apply_the_rules_of_life(*front, *back);
 
             Cell (*temp)[ROWS][COLS] = front;
             front = back;
-            back = temp;
+            back  = temp;
         }
     }
 
