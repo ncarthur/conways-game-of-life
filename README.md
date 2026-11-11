@@ -22,6 +22,7 @@ To compile Raylib: `$ cd raylib-5.5/src && make`
 - [ ] Implement a zoom in/out feature.
 - [X] Implement disabling/enabling the grid.
 - [ ] Refactor `draw_grid`.
+- [ ] When paused, highlight the current cell the mouse is over.
 
 # References
 
