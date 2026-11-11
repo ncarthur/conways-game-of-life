@@ -151,12 +151,19 @@ int main(void)
     Cell (*front)[ROWS][COLS] = &buffer_one;
     Cell (*back)[ROWS][COLS]  = &buffer_two;
 
+
     bool hide_grid = false;
+    bool animation_paused = false;
+
 
     InitWindow(WIDTH, HEIGHT, "Conway's Game of Life");
     while (!WindowShouldClose()) {
         if (IsKeyPressed(KEY_SPACE)) {
             hide_grid = !hide_grid;
+        }
+
+        if (IsKeyPressed(KEY_P)) {
+            animation_paused = !animation_paused;
         }
 
         BeginDrawing();
@@ -168,13 +175,16 @@ int main(void)
             }
         }
         EndDrawing();
-        apply_the_rules_of_life(*front, *back);
 
-        Cell (*temp)[ROWS][COLS] = front;
-        front = back;
-        back = temp;
+        if (!animation_paused) {
+            apply_the_rules_of_life(*front, *back);
 
-        clear_cells(*back);
+            Cell (*temp)[ROWS][COLS] = front;
+            front = back;
+            back = temp;
+
+            clear_cells(*back);
+        }
     }
 
     CloseWindow();
