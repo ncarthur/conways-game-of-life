@@ -151,13 +151,21 @@ int main(void)
     Cell (*front)[ROWS][COLS] = &buffer_one;
     Cell (*back)[ROWS][COLS]  = &buffer_two;
 
+    bool hide_grid = false;
+
     InitWindow(WIDTH, HEIGHT, "Conway's Game of Life");
     while (!WindowShouldClose()) {
+        if (IsKeyPressed(KEY_SPACE)) {
+            hide_grid = !hide_grid;
+        }
+
         BeginDrawing();
         {
             ClearBackground(BACKGROUND_COLOR);
             draw_cells(*front);
-            draw_grid(ROWS, COLS, WIDTH, HEIGHT);
+            if (!hide_grid) {
+                draw_grid(ROWS, COLS, WIDTH, HEIGHT);
+            }
         }
         EndDrawing();
         apply_the_rules_of_life(*front, *back);
