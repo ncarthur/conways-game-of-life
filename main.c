@@ -109,25 +109,19 @@ void apply_the_rules_of_life(Cell front[ROWS][COLS], Cell back[ROWS][COLS])
             int left   = (j-1) < 0 ? COLS-1 : j-1;
             int right  = (j+1)%COLS;
 
-            if (front[i][left].alive) alive_neighbors++;
-            if (front[i][right].alive) alive_neighbors++;
-            if (front[top][j].alive) alive_neighbors++;
-            if (front[top][left].alive) alive_neighbors++;
-            if (front[top][right].alive) alive_neighbors++;
-            if (front[bottom][j].alive) alive_neighbors++;
-            if (front[bottom][left].alive) alive_neighbors++;
+            if (front[i][left].alive)       alive_neighbors++;
+            if (front[i][right].alive)      alive_neighbors++;
+            if (front[top][j].alive)        alive_neighbors++;
+            if (front[top][left].alive)     alive_neighbors++;
+            if (front[top][right].alive)    alive_neighbors++;
+            if (front[bottom][j].alive)     alive_neighbors++;
+            if (front[bottom][left].alive)  alive_neighbors++;
             if (front[bottom][right].alive) alive_neighbors++;
 
             bool i_am_alive = front[i][j].alive;
 
             // This logic used to be more complicated, but I was able to simplify it using the fact that the back[i][j] cell is always dead when you reach this point.
-            if (alive_neighbors == 3) {
-                back[i][j].alive = true;
-            }
-            
-            if (i_am_alive && alive_neighbors == 2) {
-                back[i][j].alive = true;
-            }
+            back[i][j].alive = (alive_neighbors == 3) || (i_am_alive && alive_neighbors == 2);
         }
     }
 }
@@ -151,10 +145,8 @@ int main(void)
     Cell (*front)[ROWS][COLS] = &buffer_one;
     Cell (*back)[ROWS][COLS]  = &buffer_two;
 
-
     bool hide_grid = false;
     bool animation_paused = false;
-
 
     InitWindow(WIDTH, HEIGHT, "Conway's Game of Life");
     while (!WindowShouldClose()) {
