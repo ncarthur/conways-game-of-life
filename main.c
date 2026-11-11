@@ -15,6 +15,7 @@
 #define REC_HEIGHT (HEIGHT/ROWS)
 
 #define GRID_THICKNESS 1.0f
+#define GRID_COLOR GRAY
 
 #define BACKGROUND_COLOR ((Color){ 0x20, 0x20, 0x20, 0xFF })
 #define FOREGROUND_COLOR RAYWHITE
@@ -41,16 +42,6 @@ void init_cells(Cell cells[ROWS][COLS])
     }
 }
 
-void clear_cells(Cell cells[ROWS][COLS])
-{
-    for (int i = 0; i < ROWS; i++) {
-        for (int j = 0; j < COLS; j++) {
-            cells[i][j].alive = false;
-        }
-    }
-}
-
-
 void draw_cells(Cell cells[ROWS][COLS])
 {
     for (int i = 0; i < ROWS; ++i) {
@@ -65,7 +56,7 @@ void draw_cells(Cell cells[ROWS][COLS])
 void draw_grid(int rows, int cols, int screen_width, int screen_height)
 {
     for (int i = 1; i < rows; i++) {
-        int y_pos = i*REC_HEIGHT;
+        int y_pos = i*screen_height/rows;
         Vector2 start = (Vector2) {
             .x = 0,
             .y = y_pos,
@@ -75,11 +66,11 @@ void draw_grid(int rows, int cols, int screen_width, int screen_height)
             .y = y_pos,
         };
 
-        DrawLineEx(start, end, GRID_THICKNESS, GRAY);
+        DrawLineEx(start, end, GRID_THICKNESS, GRID_COLOR);
     }
 
     for (int j = 1; j < cols; j++) {
-        int x_pos = j*REC_WIDTH;
+        int x_pos = j*screen_width/cols;
         Vector2 start = (Vector2) {
             .x = x_pos,
             .y = 0,
@@ -89,7 +80,7 @@ void draw_grid(int rows, int cols, int screen_width, int screen_height)
             .y = screen_height,
         };
 
-        DrawLineEx(start, end, GRID_THICKNESS, GRAY);
+        DrawLineEx(start, end, GRID_THICKNESS, GRID_COLOR);
     }
 }
 
@@ -120,10 +111,16 @@ void apply_the_rules_of_life(Cell front[ROWS][COLS], Cell back[ROWS][COLS])
 
             bool i_am_alive = front[i][j].alive;
 
-            // This logic used to be more complicated, but I was able to simplify it using the fact that the back[i][j] cell is always dead when you reach this point.
             back[i][j].alive = (alive_neighbors == 3) || (i_am_alive && alive_neighbors == 2);
         }
     }
+}
+
+void toggle_cell(Cell (*front)[ROWS][COLS], Vector2 mouse_position)
+{
+    int x_pos = (int)mouse_position.x;
+    int y_pos = (int)mouse_position.y;
+    (*front)[y_pos/REC_HEIGHT][x_pos/REC_WIDTH].alive = !(*front)[y_pos/REC_HEIGHT][x_pos/REC_WIDTH].alive;
 }
 
 Cell buffer_one[ROWS][COLS];
@@ -158,6 +155,10 @@ int main(void)
             animation_paused = !animation_paused;
         }
 
+        if (animation_paused && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+            toggle_cell(front, GetMousePosition());
+        }
+
         BeginDrawing();
         {
             ClearBackground(BACKGROUND_COLOR);
@@ -174,8 +175,6 @@ int main(void)
             Cell (*temp)[ROWS][COLS] = front;
             front = back;
             back = temp;
-
-            clear_cells(*back);
         }
     }
 
