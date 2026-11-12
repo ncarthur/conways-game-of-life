@@ -16,13 +16,13 @@ To compile Raylib: `$ cd raylib-5.5/src && make`
 
 - [ ] Decouple the logic of drawing the cells to support any shape.
 - [X] Implement pausing and resuming the animation.
-- [ ] Allow the user to select cells toggling them alive/dead.
+- [X] Allow the user to select cells toggling them alive/dead.
 - [ ] Implement saving the animation as a video file.
   - Could probably save each frame and send them to `ffmpeg` for this, but Raylib might be able to do this.
 - [ ] Implement a zoom in/out feature.
 - [X] Implement disabling/enabling the grid.
-- [ ] Refactor `draw_grid`.
-- [ ] When paused, highlight the current cell the mouse is over.
+- [X] Refactor `draw_grid`.
+- [X] When paused, highlight the current cell the mouse is over.
 
 # References
 
