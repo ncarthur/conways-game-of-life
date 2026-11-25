@@ -12,6 +12,16 @@ https://github.com/user-attachments/assets/68142e44-92d2-4631-bcc1-5e1b90f901b2
 
 To compile Raylib: `$ cd raylib-5.5/src && make`
 
+# Controls
+
+- Press `P` to pause/unpause the animation.
+- Press `Space` to hide/unhide the grid.
+- While the game is paused, use your left mouse button to activate/deactivate any cell.
+
+# Design Decisions
+
+- The neighbors of any cell that lies on the very edge wrap around to the opposite side of the screen.
+
 # TODO
 
 - [ ] Decouple the logic of drawing the cells to support any shape.
