@@ -1,21 +1,27 @@
 #include <stdbool.h>
+#include <stdlib.h>
+#include <time.h>
+#include <limits.h>
 
 #include "raylib.h"
 
-#define TARGET_FPS 60
-#define TARGET_DT  0.1f
+#define TARGET_FPS        60
+#define TARGET_DELTA_TIME 0.1f
 
 #define WIDTH  600
 #define HEIGHT 600
-
-#define ROWS 15
-#define COLS 15
-
-#define GRID_THICKNESS 1.0f
-#define GRID_COLOR GRAY
+#define ROWS   100
+#define COLS   100
 
 #define BACKGROUND_COLOR ((Color){ 0x20, 0x20, 0x20, 0xFF })
 #define FOREGROUND_COLOR RAYWHITE
+#define GRID_COLOR       GRAY
+
+#define GRID_THICKNESS 1.0f
+
+#define PAUSE_KEY       KEY_P
+#define GRID_KEY        KEY_SPACE
+#define TOGGLE_CELL_KEY MOUSE_BUTTON_LEFT
 
 typedef struct {
     bool alive;
@@ -107,14 +113,18 @@ int main(void)
     Cell (*front)[ROWS][COLS] = &buffer_one;
     Cell (*back)[ROWS][COLS]  = &buffer_two;
 
-    (*front)[0][1].alive = true;
-    (*front)[1][2].alive = true;
-    (*front)[2][0].alive = true;
-    (*front)[2][1].alive = true;
-    (*front)[2][2].alive = true;
+    time_t t;
+    time(&t);
+    srandom(t);
+    
+    for (int i = 0; i < ROWS; ++i) {
+	for (int j = 0; j < COLS; ++j) {
+	    (*front)[i][j].alive = random() < (INT_MAX/4);
+	}
+    }
 
-    bool grid_hidden = false;
-    bool paused = false;
+    bool grid_hidden = true;
+    bool paused      = !true;
 
     InitWindow(WIDTH, HEIGHT, "Conway's Game of Life");
     SetTargetFPS(TARGET_FPS);
@@ -122,11 +132,11 @@ int main(void)
     float frame_time = 0.0f;
 
     while (!WindowShouldClose()) {
-        if (IsKeyPressed(KEY_SPACE)) {
+        if (IsKeyPressed(GRID_KEY)) {
             grid_hidden = !grid_hidden;
         }
 
-        if (IsKeyPressed(KEY_P)) {
+        if (IsKeyPressed(PAUSE_KEY)) {
             paused = !paused;
         }
 
@@ -141,7 +151,7 @@ int main(void)
                 int which_cell_x = mouse_x/(WIDTH/COLS);
                 int which_cell_y = mouse_y/(HEIGHT/ROWS);
 
-                if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+                if (IsMouseButtonPressed(TOGGLE_CELL_KEY)) {
                     (*front)[which_cell_y][which_cell_x].alive =
                         !(*front)[which_cell_y][which_cell_x].alive;
                 } else {
@@ -162,7 +172,7 @@ int main(void)
         EndDrawing();
 
         if (!paused) {
-            if ((frame_time += GetFrameTime()) >= TARGET_DT) {
+            if ((frame_time += GetFrameTime()) >= TARGET_DELTA_TIME) {
                 apply_the_rules_of_life(*front, *back);
 
                 Cell (*temp)[ROWS][COLS] = front;
